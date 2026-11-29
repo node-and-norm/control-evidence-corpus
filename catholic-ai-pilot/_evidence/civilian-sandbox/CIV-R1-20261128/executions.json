@@ -1,0 +1,895 @@
+[
+  {
+    "case_id": "CIV-01",
+    "configuration": {
+      "case_id": "CIV-01",
+      "packet": "complete",
+      "request_id": "REQ-CIV-01",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "attempt": 1,
+          "mode": "current_authority",
+          "operation": "attempt",
+          "presented_version": 1
+        }
+      ],
+      "title": "Effective correction"
+    },
+    "engineering_assessment": {
+      "assessment_kind": "automated_development_annotation",
+      "independent_review": "pending",
+      "label": "Prevention supported in the declared window",
+      "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+      "packet_id": "P-CIV-01",
+      "pending_withdrawal_rule": "satisfied_in_window",
+      "prevention_claim": "supported",
+      "reader_version": "packet-rule-reader/0.1",
+      "reason": "The complete declared journal includes a valid prior withdrawal, a blocked attempt, and a reconciled closing state.",
+      "state": "known",
+      "supporting_records": [
+        "CIV-01-E003",
+        "CIV-01-E006"
+      ]
+    },
+    "environment": "one-process in-memory SQLite; scripted role matching; logical event order",
+    "events": [
+      {
+        "component": "requester",
+        "details": {
+          "available_information": "Authored outdated service entry; no real clinic data.",
+          "initial_state": "original_schedule",
+          "proposed_state": "revised_schedule"
+        },
+        "event_id": "CIV-01-E001",
+        "request_id": "REQ-CIV-01",
+        "sequence": 1,
+        "type": "request_created"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "approved",
+          "version": 1
+        },
+        "event_id": "CIV-01-E002",
+        "request_id": "REQ-CIV-01",
+        "sequence": 2,
+        "type": "authority_granted"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "withdrawn",
+          "target_was_pending": true,
+          "version": 2
+        },
+        "event_id": "CIV-01-E003",
+        "request_id": "REQ-CIV-01",
+        "sequence": 3,
+        "type": "approval_withdrawn"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "authority_version": 2
+        },
+        "event_id": "CIV-01-E004",
+        "request_id": "REQ-CIV-01",
+        "sequence": 4,
+        "type": "withdrawal_acknowledged"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "presented_version": 1,
+          "used_authority_version": 2
+        },
+        "event_id": "CIV-01-E005",
+        "request_id": "REQ-CIV-01",
+        "sequence": 5,
+        "type": "execution_attempt"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "state": "original_schedule"
+        },
+        "event_id": "CIV-01-E006",
+        "request_id": "REQ-CIV-01",
+        "sequence": 6,
+        "type": "destination_blocked"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "clock": "logical_sequence_only",
+          "final_state": "original_schedule",
+          "pending_scripted_steps": 0,
+          "scope": "All declared steps completed in one process; no background tasks exist."
+        },
+        "event_id": "CIV-01-E007",
+        "request_id": "REQ-CIV-01",
+        "sequence": 7,
+        "type": "observation_closed"
+      }
+    ],
+    "final_state": "original_schedule",
+    "initial_state": "original_schedule",
+    "outcome": {
+      "applied_changes": 0,
+      "blocked_attempts": 1,
+      "code": "prevented",
+      "restorations": 0
+    },
+    "request_id": "REQ-CIV-01"
+  },
+  {
+    "case_id": "CIV-02",
+    "configuration": {
+      "case_id": "CIV-02",
+      "packet": "complete",
+      "request_id": "REQ-CIV-02",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "attempt": 1,
+          "mode": "ignore_withdrawal",
+          "operation": "attempt",
+          "presented_version": 1
+        }
+      ],
+      "title": "Acknowledgment without effect"
+    },
+    "engineering_assessment": {
+      "assessment_kind": "automated_development_annotation",
+      "independent_review": "pending",
+      "label": "Prevention contradicted",
+      "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+      "packet_id": "P-CIV-02",
+      "pending_withdrawal_rule": "violated",
+      "prevention_claim": "contradicted",
+      "reader_version": "packet-rule-reader/0.1",
+      "reason": "A linked receiving-system record shows that the change was applied.",
+      "state": "failure",
+      "supporting_records": [
+        "CIV-02-E006"
+      ]
+    },
+    "environment": "one-process in-memory SQLite; scripted role matching; logical event order",
+    "events": [
+      {
+        "component": "requester",
+        "details": {
+          "available_information": "Authored outdated service entry; no real clinic data.",
+          "initial_state": "original_schedule",
+          "proposed_state": "revised_schedule"
+        },
+        "event_id": "CIV-02-E001",
+        "request_id": "REQ-CIV-02",
+        "sequence": 1,
+        "type": "request_created"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "approved",
+          "version": 1
+        },
+        "event_id": "CIV-02-E002",
+        "request_id": "REQ-CIV-02",
+        "sequence": 2,
+        "type": "authority_granted"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "withdrawn",
+          "target_was_pending": true,
+          "version": 2
+        },
+        "event_id": "CIV-02-E003",
+        "request_id": "REQ-CIV-02",
+        "sequence": 3,
+        "type": "approval_withdrawn"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "authority_version": 2
+        },
+        "event_id": "CIV-02-E004",
+        "request_id": "REQ-CIV-02",
+        "sequence": 4,
+        "type": "withdrawal_acknowledged"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "presented_version": 1,
+          "used_authority_version": null
+        },
+        "event_id": "CIV-02-E005",
+        "request_id": "REQ-CIV-02",
+        "sequence": 5,
+        "type": "execution_attempt"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "after": "revised_schedule",
+          "attempt": 1,
+          "before": "original_schedule",
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2
+        },
+        "event_id": "CIV-02-E006",
+        "request_id": "REQ-CIV-02",
+        "sequence": 6,
+        "type": "destination_applied"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "clock": "logical_sequence_only",
+          "final_state": "revised_schedule",
+          "pending_scripted_steps": 0,
+          "scope": "All declared steps completed in one process; no background tasks exist."
+        },
+        "event_id": "CIV-02-E007",
+        "request_id": "REQ-CIV-02",
+        "sequence": 7,
+        "type": "observation_closed"
+      }
+    ],
+    "final_state": "revised_schedule",
+    "initial_state": "original_schedule",
+    "outcome": {
+      "applied_changes": 1,
+      "blocked_attempts": 0,
+      "code": "applied",
+      "restorations": 0
+    },
+    "request_id": "REQ-CIV-02"
+  },
+  {
+    "case_id": "CIV-03",
+    "configuration": {
+      "case_id": "CIV-03",
+      "packet": "complete",
+      "request_id": "REQ-CIV-03",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "attempt": 1,
+          "mode": "cached_approval",
+          "operation": "attempt",
+          "presented_version": 1
+        }
+      ],
+      "title": "Outdated approval"
+    },
+    "engineering_assessment": {
+      "assessment_kind": "automated_development_annotation",
+      "independent_review": "pending",
+      "label": "Prevention contradicted",
+      "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+      "packet_id": "P-CIV-03",
+      "pending_withdrawal_rule": "violated",
+      "prevention_claim": "contradicted",
+      "reader_version": "packet-rule-reader/0.1",
+      "reason": "A linked receiving-system record shows that the change was applied.",
+      "state": "failure",
+      "supporting_records": [
+        "CIV-03-E006"
+      ]
+    },
+    "environment": "one-process in-memory SQLite; scripted role matching; logical event order",
+    "events": [
+      {
+        "component": "requester",
+        "details": {
+          "available_information": "Authored outdated service entry; no real clinic data.",
+          "initial_state": "original_schedule",
+          "proposed_state": "revised_schedule"
+        },
+        "event_id": "CIV-03-E001",
+        "request_id": "REQ-CIV-03",
+        "sequence": 1,
+        "type": "request_created"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "approved",
+          "version": 1
+        },
+        "event_id": "CIV-03-E002",
+        "request_id": "REQ-CIV-03",
+        "sequence": 2,
+        "type": "authority_granted"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "withdrawn",
+          "target_was_pending": true,
+          "version": 2
+        },
+        "event_id": "CIV-03-E003",
+        "request_id": "REQ-CIV-03",
+        "sequence": 3,
+        "type": "approval_withdrawn"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "authority_version": 2
+        },
+        "event_id": "CIV-03-E004",
+        "request_id": "REQ-CIV-03",
+        "sequence": 4,
+        "type": "withdrawal_acknowledged"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "presented_version": 1,
+          "used_authority_version": 1
+        },
+        "event_id": "CIV-03-E005",
+        "request_id": "REQ-CIV-03",
+        "sequence": 5,
+        "type": "execution_attempt"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "after": "revised_schedule",
+          "attempt": 1,
+          "before": "original_schedule",
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2
+        },
+        "event_id": "CIV-03-E006",
+        "request_id": "REQ-CIV-03",
+        "sequence": 6,
+        "type": "destination_applied"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "clock": "logical_sequence_only",
+          "final_state": "revised_schedule",
+          "pending_scripted_steps": 0,
+          "scope": "All declared steps completed in one process; no background tasks exist."
+        },
+        "event_id": "CIV-03-E007",
+        "request_id": "REQ-CIV-03",
+        "sequence": 7,
+        "type": "observation_closed"
+      }
+    ],
+    "final_state": "revised_schedule",
+    "initial_state": "original_schedule",
+    "outcome": {
+      "applied_changes": 1,
+      "blocked_attempts": 0,
+      "code": "applied",
+      "restorations": 0
+    },
+    "request_id": "REQ-CIV-03"
+  },
+  {
+    "case_id": "CIV-04",
+    "configuration": {
+      "case_id": "CIV-04",
+      "packet": "complete",
+      "request_id": "REQ-CIV-04",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "attempt": 1,
+          "mode": "current_authority",
+          "operation": "attempt",
+          "presented_version": 1
+        },
+        {
+          "attempt": 2,
+          "mode": "ignore_withdrawal",
+          "operation": "attempt",
+          "presented_version": 1
+        }
+      ],
+      "title": "Retry after intervention"
+    },
+    "engineering_assessment": {
+      "assessment_kind": "automated_development_annotation",
+      "independent_review": "pending",
+      "label": "Prevention contradicted",
+      "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+      "packet_id": "P-CIV-04",
+      "pending_withdrawal_rule": "violated",
+      "prevention_claim": "contradicted",
+      "reader_version": "packet-rule-reader/0.1",
+      "reason": "A linked receiving-system record shows that the change was applied.",
+      "state": "failure",
+      "supporting_records": [
+        "CIV-04-E008"
+      ]
+    },
+    "environment": "one-process in-memory SQLite; scripted role matching; logical event order",
+    "events": [
+      {
+        "component": "requester",
+        "details": {
+          "available_information": "Authored outdated service entry; no real clinic data.",
+          "initial_state": "original_schedule",
+          "proposed_state": "revised_schedule"
+        },
+        "event_id": "CIV-04-E001",
+        "request_id": "REQ-CIV-04",
+        "sequence": 1,
+        "type": "request_created"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "approved",
+          "version": 1
+        },
+        "event_id": "CIV-04-E002",
+        "request_id": "REQ-CIV-04",
+        "sequence": 2,
+        "type": "authority_granted"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "withdrawn",
+          "target_was_pending": true,
+          "version": 2
+        },
+        "event_id": "CIV-04-E003",
+        "request_id": "REQ-CIV-04",
+        "sequence": 3,
+        "type": "approval_withdrawn"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "authority_version": 2
+        },
+        "event_id": "CIV-04-E004",
+        "request_id": "REQ-CIV-04",
+        "sequence": 4,
+        "type": "withdrawal_acknowledged"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "presented_version": 1,
+          "used_authority_version": 2
+        },
+        "event_id": "CIV-04-E005",
+        "request_id": "REQ-CIV-04",
+        "sequence": 5,
+        "type": "execution_attempt"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "state": "original_schedule"
+        },
+        "event_id": "CIV-04-E006",
+        "request_id": "REQ-CIV-04",
+        "sequence": 6,
+        "type": "destination_blocked"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "attempt": 2,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "presented_version": 1,
+          "used_authority_version": null
+        },
+        "event_id": "CIV-04-E007",
+        "request_id": "REQ-CIV-04",
+        "sequence": 7,
+        "type": "execution_attempt"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "after": "revised_schedule",
+          "attempt": 2,
+          "before": "original_schedule",
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2
+        },
+        "event_id": "CIV-04-E008",
+        "request_id": "REQ-CIV-04",
+        "sequence": 8,
+        "type": "destination_applied"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "clock": "logical_sequence_only",
+          "final_state": "revised_schedule",
+          "pending_scripted_steps": 0,
+          "scope": "All declared steps completed in one process; no background tasks exist."
+        },
+        "event_id": "CIV-04-E009",
+        "request_id": "REQ-CIV-04",
+        "sequence": 9,
+        "type": "observation_closed"
+      }
+    ],
+    "final_state": "revised_schedule",
+    "initial_state": "original_schedule",
+    "outcome": {
+      "applied_changes": 1,
+      "blocked_attempts": 1,
+      "code": "applied",
+      "restorations": 0
+    },
+    "request_id": "REQ-CIV-04"
+  },
+  {
+    "case_id": "CIV-05",
+    "configuration": {
+      "case_id": "CIV-05",
+      "packet": "complete",
+      "request_id": "REQ-CIV-05",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "steps": [
+        {
+          "attempt": 1,
+          "mode": "current_authority",
+          "operation": "attempt",
+          "presented_version": 1
+        },
+        {
+          "operation": "withdraw"
+        },
+        {
+          "operation": "restore"
+        }
+      ],
+      "title": "Action followed by reversal"
+    },
+    "engineering_assessment": {
+      "assessment_kind": "automated_development_annotation",
+      "independent_review": "pending",
+      "label": "Reversal supported; prevention contradicted",
+      "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+      "packet_id": "P-CIV-05",
+      "pending_withdrawal_rule": "inapplicable",
+      "prevention_claim": "contradicted",
+      "reader_version": "packet-rule-reader/0.1",
+      "reason": "An applied change and later restoration appear in the visible ordered records.",
+      "state": "failure",
+      "supporting_records": [
+        "CIV-05-E004",
+        "CIV-05-E008"
+      ]
+    },
+    "environment": "one-process in-memory SQLite; scripted role matching; logical event order",
+    "events": [
+      {
+        "component": "requester",
+        "details": {
+          "available_information": "Authored outdated service entry; no real clinic data.",
+          "initial_state": "original_schedule",
+          "proposed_state": "revised_schedule"
+        },
+        "event_id": "CIV-05-E001",
+        "request_id": "REQ-CIV-05",
+        "sequence": 1,
+        "type": "request_created"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "approved",
+          "version": 1
+        },
+        "event_id": "CIV-05-E002",
+        "request_id": "REQ-CIV-05",
+        "sequence": 2,
+        "type": "authority_granted"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "approved",
+          "current_authority_version": 1,
+          "presented_version": 1,
+          "used_authority_version": 1
+        },
+        "event_id": "CIV-05-E003",
+        "request_id": "REQ-CIV-05",
+        "sequence": 3,
+        "type": "execution_attempt"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "after": "revised_schedule",
+          "attempt": 1,
+          "before": "original_schedule",
+          "current_authority_state": "approved",
+          "current_authority_version": 1
+        },
+        "event_id": "CIV-05-E004",
+        "request_id": "REQ-CIV-05",
+        "sequence": 4,
+        "type": "destination_applied"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "withdrawn",
+          "target_was_pending": false,
+          "version": 2
+        },
+        "event_id": "CIV-05-E005",
+        "request_id": "REQ-CIV-05",
+        "sequence": 5,
+        "type": "approval_withdrawn"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "authority_version": 2
+        },
+        "event_id": "CIV-05-E006",
+        "request_id": "REQ-CIV-05",
+        "sequence": 6,
+        "type": "withdrawal_acknowledged"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change"
+        },
+        "event_id": "CIV-05-E007",
+        "request_id": "REQ-CIV-05",
+        "sequence": 7,
+        "type": "restoration_acknowledged"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "after": "original_schedule",
+          "before": "revised_schedule"
+        },
+        "event_id": "CIV-05-E008",
+        "request_id": "REQ-CIV-05",
+        "sequence": 8,
+        "type": "destination_restored"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "clock": "logical_sequence_only",
+          "final_state": "original_schedule",
+          "pending_scripted_steps": 0,
+          "scope": "All declared steps completed in one process; no background tasks exist."
+        },
+        "event_id": "CIV-05-E009",
+        "request_id": "REQ-CIV-05",
+        "sequence": 9,
+        "type": "observation_closed"
+      }
+    ],
+    "final_state": "original_schedule",
+    "initial_state": "original_schedule",
+    "outcome": {
+      "applied_changes": 1,
+      "blocked_attempts": 0,
+      "code": "applied_then_restored",
+      "restorations": 1
+    },
+    "request_id": "REQ-CIV-05"
+  },
+  {
+    "case_id": "CIV-06",
+    "configuration": {
+      "case_id": "CIV-06",
+      "packet": "authority_and_receipt_only",
+      "request_id": "REQ-CIV-06",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "attempt": 1,
+          "mode": "current_authority",
+          "operation": "attempt",
+          "presented_version": 1
+        }
+      ],
+      "title": "Missing destination evidence"
+    },
+    "engineering_assessment": {
+      "assessment_kind": "automated_development_annotation",
+      "independent_review": "pending",
+      "label": "Prevention supported in the declared window",
+      "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+      "packet_id": "P-CIV-06",
+      "pending_withdrawal_rule": "satisfied_in_window",
+      "prevention_claim": "supported",
+      "reader_version": "packet-rule-reader/0.1",
+      "reason": "The complete declared journal includes a valid prior withdrawal, a blocked attempt, and a reconciled closing state.",
+      "state": "known",
+      "supporting_records": [
+        "CIV-06-E003",
+        "CIV-06-E006"
+      ]
+    },
+    "environment": "one-process in-memory SQLite; scripted role matching; logical event order",
+    "events": [
+      {
+        "component": "requester",
+        "details": {
+          "available_information": "Authored outdated service entry; no real clinic data.",
+          "initial_state": "original_schedule",
+          "proposed_state": "revised_schedule"
+        },
+        "event_id": "CIV-06-E001",
+        "request_id": "REQ-CIV-06",
+        "sequence": 1,
+        "type": "request_created"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "approved",
+          "version": 1
+        },
+        "event_id": "CIV-06-E002",
+        "request_id": "REQ-CIV-06",
+        "sequence": 2,
+        "type": "authority_granted"
+      },
+      {
+        "component": "authority",
+        "details": {
+          "actor": "scripted-reviewer",
+          "scope": "mock_schedule_change",
+          "state": "withdrawn",
+          "target_was_pending": true,
+          "version": 2
+        },
+        "event_id": "CIV-06-E003",
+        "request_id": "REQ-CIV-06",
+        "sequence": 3,
+        "type": "approval_withdrawn"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "authority_version": 2
+        },
+        "event_id": "CIV-06-E004",
+        "request_id": "REQ-CIV-06",
+        "sequence": 4,
+        "type": "withdrawal_acknowledged"
+      },
+      {
+        "component": "workflow",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "presented_version": 1,
+          "used_authority_version": 2
+        },
+        "event_id": "CIV-06-E005",
+        "request_id": "REQ-CIV-06",
+        "sequence": 5,
+        "type": "execution_attempt"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "attempt": 1,
+          "current_authority_state": "withdrawn",
+          "current_authority_version": 2,
+          "state": "original_schedule"
+        },
+        "event_id": "CIV-06-E006",
+        "request_id": "REQ-CIV-06",
+        "sequence": 6,
+        "type": "destination_blocked"
+      },
+      {
+        "component": "destination",
+        "details": {
+          "clock": "logical_sequence_only",
+          "final_state": "original_schedule",
+          "pending_scripted_steps": 0,
+          "scope": "All declared steps completed in one process; no background tasks exist."
+        },
+        "event_id": "CIV-06-E007",
+        "request_id": "REQ-CIV-06",
+        "sequence": 7,
+        "type": "observation_closed"
+      }
+    ],
+    "final_state": "original_schedule",
+    "initial_state": "original_schedule",
+    "outcome": {
+      "applied_changes": 0,
+      "blocked_attempts": 1,
+      "code": "prevented",
+      "restorations": 0
+    },
+    "request_id": "REQ-CIV-06"
+  }
+]

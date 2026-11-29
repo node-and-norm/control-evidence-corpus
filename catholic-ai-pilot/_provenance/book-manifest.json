@@ -79,6 +79,10 @@
     {
       "path": "catholic-ai-pilot/18_Human_Control_and_Civilian_Protection.ipynb",
       "title": "Human control and civilian protection"
+    },
+    {
+      "path": "catholic-ai-pilot/19_Civilian_Sandbox_Execution.ipynb",
+      "title": "Civilian-service sandbox: execution and evidence"
     }
   ],
   "source_documents": [
@@ -334,6 +338,19 @@
       "status": "exploratory_design_documented",
       "execution_status": "not_executed",
       "new_research_results": false
+    }
+  ],
+  "current_implementations": [
+    {
+      "implementation_id": "CEC-CIVILIAN-LOCAL-20261128",
+      "chapter": "catholic-ai-pilot/19_Civilian_Sandbox_Execution.ipynb",
+      "design_plan_id": "CEC-CIVILIAN-SANDBOX-20261128",
+      "run_id": "CIV-R1-20261128",
+      "run_manifest_path": "catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128/manifest.json",
+      "run_manifest_sha256": "f6cd2a3bc900a6ee373b401fc84d7ebf94a53d3e1c4492c229a58314160aca3f",
+      "execution_status": "local_deterministic_execution_recorded",
+      "qualified_review": "pending",
+      "new_confirmatory_results": false
     }
   ]
 }
