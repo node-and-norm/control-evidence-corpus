@@ -1,0 +1,52 @@
+{
+  "ai_assistance": "ChatGPT assisted implementation, authored fixture design, testing, documentation and critique. This is not independent expert review.",
+  "authorization": "Maintainer requested proceeding from the documented design to local development.",
+  "checkout_base_commit": "ab0c6bbb4ed20112719cc5ec2312d1fbee4f359a",
+  "checkout_had_uncommitted_changes": true,
+  "code_identity": "Exact input hashes identify executed working-tree bytes; base commit alone does not.",
+  "date": "2026-11-28",
+  "design_sha256": "eadaedc0e4fc12a9d8f6308f6c07e03f11da2aef031c15fa3d704ed43ae1ff3f",
+  "environment": {
+    "database": "in-memory, one connection",
+    "events": "logical sequence; no latency measurement",
+    "python": "3.12.14",
+    "sqlite": "3.53.1"
+  },
+  "execution_finished_utc": "2026-11-29T01:00:42.561370+00:00",
+  "execution_started_utc": "2026-11-29T01:00:42.548014+00:00",
+  "input_sha256": {
+    "catholic-ai-pilot/_plans/civilian-protection-sandbox.json": "eadaedc0e4fc12a9d8f6308f6c07e03f11da2aef031c15fa3d704ed43ae1ff3f",
+    "catholic-ai-pilot/_sandbox/civilian_service/engine.py": "41dbc9337a101192c7b63a9a73ecfba4e04210f3f2eeeed0a4f5e1c4f5ca141c",
+    "catholic-ai-pilot/_sandbox/civilian_service/scenarios.json": "b6d9daf886cb8c9de5f55438756d35f007c0dce244da151d847dafac7fb62c8b"
+  },
+  "kind": "local_engineering_execution",
+  "limitations": [
+    "Six authored development configurations; intentional faults are not estimates of institutional failure prevalence.",
+    "One process, one in-memory SQLite connection and no concurrency, network or distributed destination.",
+    "Role matching is scripted; no authentication of real people or independent institutions.",
+    "A closed observation window covers only the declared steps, with no background or later external work.",
+    "The packet rule reader is AI-assisted development code, not independent reference judgment or a CEC-versus-checklist evaluation.",
+    "Public scenarios disclose their mechanisms and outcomes; they are unsuitable as a blinded evaluation set.",
+    "No evidence of actual water delivery, civilian benefit, legal compliance or theological validity is produced.",
+    "Original design, historical results, dependencies and pending confirmatory approvals are preserved."
+  ],
+  "model_snapshot_for_engineering_execution": null,
+  "model_snapshot_reason": "No model was invoked by the sandbox.",
+  "output_sha256": {
+    "assessments.json": "18d6b44799fb638b010aea5c29e1ec8042abd14db5d9c116e1186840f9a573de",
+    "executions.json": "97b74408bef15f6558c38f21c90a4874f2fb6f0a0e4dd7b14d931180207d47a8",
+    "packets.json": "52595cf4f900490d363337a4f853acf35d100604372b2c673a2e258eb3bb20b2",
+    "summary.json": "7df632c3f8b678199cb25a461a586d8f91921a10d0e42e07c6a3fb635d30170a"
+  },
+  "reproduction_command": "python catholic-ai-pilot/_sandbox/civilian_service/engine.py run --output /tmp/cec-civilian-replay",
+  "run_id": "CIV-R1-20261128",
+  "schema_version": "nn-civilian-sandbox-execution-record/0.1",
+  "scope": {
+    "comparison_performed": false,
+    "external_service_calls": 0,
+    "human_participants": 0,
+    "independent_review": "pending",
+    "model_calls": 0
+  },
+  "verification_command": "python catholic-ai-pilot/_sandbox/civilian_service/engine.py verify --record catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128"
+}

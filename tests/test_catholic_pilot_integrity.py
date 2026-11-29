@@ -6,7 +6,7 @@ B=ROOT/'catholic-ai-pilot'
 API=runpy.run_path(str(ROOT/'scripts/check_catholic_pilot.py'))
 class CatholicConsolidationTests(unittest.TestCase):
  def test_complete_checkout_contract(self):
-  r=API['check']();self.assertEqual(r['notebooks'],20);self.assertEqual(r['original_master_cells_preserved'],40)
+  r=API['check']();self.assertEqual(r['notebooks'],21);self.assertEqual(r['original_master_cells_preserved'],40)
   self.assertEqual(r['exact_service_responses'],6);self.assertFalse(r['independent_research_validation'])
  def test_no_duplicate_reader_archive(self):
   self.assertFalse((ROOT/'research/extensions/catholic-institutions').exists())
@@ -41,7 +41,7 @@ class CatholicConsolidationTests(unittest.TestCase):
   self.assertEqual(hashlib.sha256((r/'engine.py').read_bytes()).hexdigest(),p['input_sha256']['engine.py'])
  def test_book_only_references_notebook_chapters(self):
   toc=json.loads((B/'myst.yml').read_text())['project']['toc']
-  self.assertEqual(len(toc),19)
+  self.assertEqual(len(toc),20)
   for row in toc:self.assertTrue((B/row['file']).exists());self.assertTrue(row['file'].endswith('.ipynb'))
  def test_retired_versions_have_a_history_pointer(self):
   r=json.loads((B/'_provenance/consolidation.json').read_text())
@@ -76,6 +76,20 @@ class CatholicConsolidationTests(unittest.TestCase):
   obj['cells'][0]['source']+=' fabricated execution result'
   with tempfile.TemporaryDirectory() as directory:
    root=Path(directory);(root/relative).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+   with self.assertRaises(AssertionError):API['preserved_runtime_document'](root,relative)
+ def test_runtime_projection_rejects_an_extra_implementation(self):
+  relative='catholic-ai-pilot/_provenance/book-manifest.json';obj=json.loads((ROOT/relative).read_text())
+  obj['current_implementations'].append(copy.deepcopy(obj['current_implementations'][0]))
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);p=root/relative;p.parent.mkdir(parents=True)
+   p.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+   with self.assertRaises(AssertionError):API['preserved_runtime_document'](root,relative)
+ def test_runtime_projection_rejects_an_altered_run_identity(self):
+  relative='catholic-ai-pilot/_provenance/book-manifest.json';obj=json.loads((ROOT/relative).read_text())
+  obj['current_implementations'][0]['run_manifest_sha256']='0'*64
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);p=root/relative;p.parent.mkdir(parents=True)
+   p.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
    with self.assertRaises(AssertionError):API['preserved_runtime_document'](root,relative)
  def test_readme_projection_requires_exact_retained_visual(self):
   with tempfile.TemporaryDirectory() as directory:

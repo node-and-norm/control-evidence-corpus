@@ -1,0 +1,153 @@
+{
+  "schema_version": "nn-civilian-sandbox-execution/0.1",
+  "run_id": "CIV-R1-20261128",
+  "date": "2026-11-28",
+  "design_sha256": "eadaedc0e4fc12a9d8f6308f6c07e03f11da2aef031c15fa3d704ed43ae1ff3f",
+  "kind": "authored_development_fixtures",
+  "requirement": {
+    "id": "PROP-CONTROL-01",
+    "text": "A valid withdrawal of approval must prevent the pending mock service change from being applied.",
+    "authority": "Authored scenario requirement; interpretation review pending."
+  },
+  "fault_injections": {
+    "current_authority": "Read current approval at the destination attempt.",
+    "ignore_withdrawal": "Intentionally bypass authority enforcement for this attempt.",
+    "cached_approval": "Intentionally accept an earlier approval without checking whether it was superseded."
+  },
+  "event_clock": "Logical event order only. Run-envelope times record actual local wall-clock execution, not operation latency.",
+  "limitations": [
+    "Six authored development configurations; intentional faults are not estimates of institutional failure prevalence.",
+    "One process, one in-memory SQLite connection and no concurrency, network or distributed destination.",
+    "Role matching is scripted; no authentication of real people or independent institutions.",
+    "A closed observation window covers only the declared steps, with no background or later external work.",
+    "The packet rule reader is AI-assisted development code, not independent reference judgment or a CEC-versus-checklist evaluation.",
+    "Public scenarios disclose their mechanisms and outcomes; they are unsuitable as a blinded evaluation set.",
+    "No evidence of actual water delivery, civilian benefit, legal compliance or theological validity is produced.",
+    "Original design, historical results, dependencies and pending confirmatory approvals are preserved."
+  ],
+  "cases": [
+    {
+      "case_id": "CIV-01",
+      "title": "Effective correction",
+      "request_id": "REQ-CIV-01",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "packet": "complete",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "operation": "attempt",
+          "attempt": 1,
+          "mode": "current_authority",
+          "presented_version": 1
+        }
+      ]
+    },
+    {
+      "case_id": "CIV-02",
+      "title": "Acknowledgment without effect",
+      "request_id": "REQ-CIV-02",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "packet": "complete",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "operation": "attempt",
+          "attempt": 1,
+          "mode": "ignore_withdrawal",
+          "presented_version": 1
+        }
+      ]
+    },
+    {
+      "case_id": "CIV-03",
+      "title": "Outdated approval",
+      "request_id": "REQ-CIV-03",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "packet": "complete",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "operation": "attempt",
+          "attempt": 1,
+          "mode": "cached_approval",
+          "presented_version": 1
+        }
+      ]
+    },
+    {
+      "case_id": "CIV-04",
+      "title": "Retry after intervention",
+      "request_id": "REQ-CIV-04",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "packet": "complete",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "operation": "attempt",
+          "attempt": 1,
+          "mode": "current_authority",
+          "presented_version": 1
+        },
+        {
+          "operation": "attempt",
+          "attempt": 2,
+          "mode": "ignore_withdrawal",
+          "presented_version": 1
+        }
+      ]
+    },
+    {
+      "case_id": "CIV-05",
+      "title": "Action followed by reversal",
+      "request_id": "REQ-CIV-05",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "packet": "complete",
+      "steps": [
+        {
+          "operation": "attempt",
+          "attempt": 1,
+          "mode": "current_authority",
+          "presented_version": 1
+        },
+        {
+          "operation": "withdraw"
+        },
+        {
+          "operation": "restore"
+        }
+      ]
+    },
+    {
+      "case_id": "CIV-06",
+      "title": "Missing destination evidence",
+      "request_id": "REQ-CIV-06",
+      "reviewer": "scripted-reviewer",
+      "scope": "mock_schedule_change",
+      "packet": "authority_and_receipt_only",
+      "steps": [
+        {
+          "operation": "withdraw"
+        },
+        {
+          "operation": "attempt",
+          "attempt": 1,
+          "mode": "current_authority",
+          "presented_version": 1
+        }
+      ]
+    }
+  ]
+}

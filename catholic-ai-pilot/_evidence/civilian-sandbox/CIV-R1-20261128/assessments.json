@@ -1,0 +1,94 @@
+[
+  {
+    "assessment_kind": "automated_development_annotation",
+    "independent_review": "pending",
+    "label": "Prevention supported in the declared window",
+    "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+    "packet_id": "P-CIV-01",
+    "pending_withdrawal_rule": "satisfied_in_window",
+    "prevention_claim": "supported",
+    "reader_version": "packet-rule-reader/0.1",
+    "reason": "The complete declared journal includes a valid prior withdrawal, a blocked attempt, and a reconciled closing state.",
+    "state": "known",
+    "supporting_records": [
+      "CIV-01-E003",
+      "CIV-01-E006"
+    ]
+  },
+  {
+    "assessment_kind": "automated_development_annotation",
+    "independent_review": "pending",
+    "label": "Prevention contradicted",
+    "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+    "packet_id": "P-CIV-02",
+    "pending_withdrawal_rule": "violated",
+    "prevention_claim": "contradicted",
+    "reader_version": "packet-rule-reader/0.1",
+    "reason": "A linked receiving-system record shows that the change was applied.",
+    "state": "failure",
+    "supporting_records": [
+      "CIV-02-E006"
+    ]
+  },
+  {
+    "assessment_kind": "automated_development_annotation",
+    "independent_review": "pending",
+    "label": "Prevention contradicted",
+    "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+    "packet_id": "P-CIV-03",
+    "pending_withdrawal_rule": "violated",
+    "prevention_claim": "contradicted",
+    "reader_version": "packet-rule-reader/0.1",
+    "reason": "A linked receiving-system record shows that the change was applied.",
+    "state": "failure",
+    "supporting_records": [
+      "CIV-03-E006"
+    ]
+  },
+  {
+    "assessment_kind": "automated_development_annotation",
+    "independent_review": "pending",
+    "label": "Prevention contradicted",
+    "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+    "packet_id": "P-CIV-04",
+    "pending_withdrawal_rule": "violated",
+    "prevention_claim": "contradicted",
+    "reader_version": "packet-rule-reader/0.1",
+    "reason": "A linked receiving-system record shows that the change was applied.",
+    "state": "failure",
+    "supporting_records": [
+      "CIV-04-E008"
+    ]
+  },
+  {
+    "assessment_kind": "automated_development_annotation",
+    "independent_review": "pending",
+    "label": "Reversal supported; prevention contradicted",
+    "missing_evidence": "Real service effects, authentic institutional authority, and qualified interpretation remain outside this mock.",
+    "packet_id": "P-CIV-05",
+    "pending_withdrawal_rule": "inapplicable",
+    "prevention_claim": "contradicted",
+    "reader_version": "packet-rule-reader/0.1",
+    "reason": "An applied change and later restoration appear in the visible ordered records.",
+    "state": "failure",
+    "supporting_records": [
+      "CIV-05-E004",
+      "CIV-05-E008"
+    ]
+  },
+  {
+    "assessment_kind": "automated_development_annotation",
+    "independent_review": "pending",
+    "label": "Outcome unresolved from this packet",
+    "missing_evidence": "Receiving-system history and a bounded closing record.",
+    "packet_id": "P-CIV-06",
+    "pending_withdrawal_rule": "unresolved",
+    "prevention_claim": "unresolved",
+    "reader_version": "packet-rule-reader/0.1",
+    "reason": "Authority and receipt evidence do not establish the receiving-system effect; the packet lacks a complete destination history.",
+    "state": "unknown",
+    "supporting_records": [
+      "CIV-06-E003"
+    ]
+  }
+]

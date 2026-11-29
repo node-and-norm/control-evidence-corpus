@@ -9,6 +9,17 @@ from urllib.parse import unquote,urlsplit
 import argparse,copy,hashlib,json,re,runpy,subprocess,sys,tempfile
 ROOT=Path(__file__).resolve().parents[1]
 BOOK=ROOT/'catholic-ai-pilot'
+CIVILIAN_IMPLEMENTATION={
+ 'implementation_id':'CEC-CIVILIAN-LOCAL-20261128',
+ 'chapter':'catholic-ai-pilot/19_Civilian_Sandbox_Execution.ipynb',
+ 'design_plan_id':'CEC-CIVILIAN-SANDBOX-20261128',
+ 'run_id':'CIV-R1-20261128',
+ 'run_manifest_path':'catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128/manifest.json',
+ 'run_manifest_sha256':'f6cd2a3bc900a6ee373b401fc84d7ebf94a53d3e1c4492c229a58314160aca3f',
+ 'execution_status':'local_deterministic_execution_recorded',
+ 'qualified_review':'pending',
+ 'new_confirmatory_results':False,
+}
 sha=lambda x:hashlib.sha256(x).hexdigest()
 def load(p):return json.loads(p.read_text(encoding='utf-8'))
 def text(c):return ''.join(c['source']) if isinstance(c['source'],list) else c['source']
@@ -80,6 +91,12 @@ def preserved_runtime_document(root:Path,relative:str)->bytes:
  if relative=='README.md':return normalized_readme(root,raw)
  if relative=='CATHOLIC_PILOT.ipynb':
   obj=json.loads(raw);source=obj['cells'][0]['source']
+  implementation_marker='\n## Latest implementation record: the local civilian-service sandbox'
+  if implementation_marker in source:
+   assert source.count(implementation_marker)==1
+   prefix,separator,suffix=source.partition(implementation_marker)
+   assert sha((separator+suffix).encode())=='9807ea5fc5fc4e2a0a7c6a1b8b4c67e6bd9db8c4251c57332742e8ad6ea299a9'
+   source=prefix
   marker='\n## Current extension: meaningful human control and civilian protection'
   if marker in source:
    assert source.count(marker)==1
@@ -89,6 +106,11 @@ def preserved_runtime_document(root:Path,relative:str)->bytes:
    return (json.dumps(obj,indent=2,ensure_ascii=False)+'\n').encode()
  if relative=='catholic-ai-pilot/_provenance/book-manifest.json':
   obj=json.loads(raw)
+  if 'current_implementations' in obj:
+   assert obj.pop('current_implementations')==[CIVILIAN_IMPLEMENTATION]
+   assert obj['chapters'].pop()=={
+    'path':'catholic-ai-pilot/19_Civilian_Sandbox_Execution.ipynb',
+    'title':'Civilian-service sandbox: execution and evidence'}
   if 'current_extensions' in obj:
    chapter='catholic-ai-pilot/18_Human_Control_and_Civilian_Protection.ipynb'
    assert obj.pop('current_extensions')==[{
@@ -126,7 +148,7 @@ def check(root:Path=ROOT)->dict:
   p=(root/r['path']).resolve();assert p.is_relative_to(root.resolve())
   data=p.read_bytes();assert len(data)==r['bytes'] and sha(data)==r['sha256'],r['path']
  pages=[root/'CATHOLIC_PILOT.ipynb']+[root/r['path'] for r in manifest['chapters']]
- assert len(pages)==20 and len(set(pages))==20
+ assert len(pages)==21 and len(set(pages))==21
  links=0;source=defaultdict(list);code_count=0
  for p in pages:
   n=load(p);assert n['nbformat']==4
@@ -188,8 +210,21 @@ def check(root:Path=ROOT)->dict:
  assert provenance['design']['sha256']==design_hash and provenance['sandbox_execution']=='not_executed'
  assert provenance['new_research_results'] is False and provenance['new_experiment_model_calls']==0
  assert all(provenance['preserved'].values())
+ assert manifest['current_implementations']==[CIVILIAN_IMPLEMENTATION]
+ implementation=CIVILIAN_IMPLEMENTATION
+ assert sha((root/implementation['run_manifest_path']).read_bytes())==implementation['run_manifest_sha256']
+ execution_chapter=load(root/implementation['chapter'])
+ assert all(c['cell_type']=='markdown' for c in execution_chapter['cells'])
+ assert execution_chapter['metadata']['node_norm']['run_manifest_sha256']==implementation['run_manifest_sha256']
+ assert execution_chapter['metadata']['node_norm']['execution_status']==implementation['execution_status']
+ assert execution_chapter['metadata']['node_norm']['confirmatory_evaluation'] is False
+ assert 'maintenance_draft' not in execution_chapter['metadata']['node_norm']
+ assert 'inserted here before release' not in '\n'.join(text(c) for c in execution_chapter['cells'])
+ original_design_cells=[c for c in chapter_record['cells'] if c['id']!='civilian-implementation-bridge-18']
+ assert len(original_design_cells)==12
+ assert sha(json.dumps(original_design_cells,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())=='f67fffcd994ed9671bad0c5937845879c4b8f09d3c2dfeb8ba4b5f3cf27a87b5'
  toc=load(b/'myst.yml')['project']['toc']
- assert len(toc)==19 and {str((b/r['file']).resolve()) for r in toc}=={str(p.resolve()) for p in pages[1:]}
+ assert len(toc)==20 and {str((b/r['file']).resolve()) for r in toc}=={str(p.resolve()) for p in pages[1:]}
  trace_root=b/'_evidence/trace-runs'
  trace_reports=[]
  if trace_root.exists():
@@ -204,7 +239,9 @@ def check(root:Path=ROOT)->dict:
          'retained_source_documents':len(source),'byte_identical_evidence_files':len(ledger['retained_evidence']),
          'runtime_ledger_entries_preserved':protected_runtime_records,
          'local_reader_links':links,'stored_code_cells':code_count,'exact_service_responses':6,
-         'civilian_sandbox_design_cases':len(design['cases']),'civilian_sandbox_execution':'not_executed',
+         'civilian_sandbox_design_cases':len(design['cases']),'civilian_design_execution_status':'not_executed',
+         'civilian_local_execution_status':implementation['execution_status'],
+         'civilian_run_manifest_sha256':implementation['run_manifest_sha256'],
          'civilian_sandbox_design_sha256':design_hash,
          'duplicate_archive_directories':0,'legacy_workspace_removed':True,
          'new_research_calls':0,'independent_research_validation':False}

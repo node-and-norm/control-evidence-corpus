@@ -2,7 +2,7 @@
   "version": 1,
   "project": {
     "title": "Catholic Institutional AI Risk and Control Evidence Pilot",
-    "description": "Notebook research book with retained Catholic pilot evidence and a separate civilian-protection sandbox design. Qualified review remains pending.",
+    "description": "Notebook research book with retained Catholic pilot evidence, a dated civilian-protection design and a separate local sandbox execution record. Qualified review remains pending.",
     "github": "https://github.com/node-and-norm/control-evidence-corpus",
     "toc": [
       {
@@ -80,6 +80,10 @@
       {
         "file": "18_Human_Control_and_Civilian_Protection.ipynb",
         "title": "Human control and civilian protection"
+      },
+      {
+        "file": "19_Civilian_Sandbox_Execution.ipynb",
+        "title": "Civilian-service sandbox: execution and evidence"
       }
     ]
   },
