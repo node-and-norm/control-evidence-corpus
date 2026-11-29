@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-labelledby="title desc">
+  <title id="title">One event, two evidence questions</title>
+  <desc id="desc">A complete simulated record supplies the engineering check. A selected reviewer packet supplies a separate assessment of warranted claims. The known simulated outcome cannot replace evidence that was missing from the reviewer's packet. This is a proposed design, not an experiment result.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#625a7c" stroke-width="1.5"/></marker></defs>
+  <rect x="1" y="1" width="638" height="758" rx="22" fill="#faf9fe" stroke="#d9d3e7" stroke-width="2"/>
+  <g font-family="Arial, sans-serif">
+    <text x="32" y="46" font-size="22" fill="#5544b5" font-weight="700" letter-spacing="1">PROPOSED RESEARCH DESIGN</text>
+    <text x="32" y="94" font-size="34" fill="#24232b" font-weight="700">One event. Two questions.</text>
+    <rect x="32" y="124" width="576" height="108" rx="14" fill="#1c1923"/>
+    <text x="56" y="167" font-size="30" fill="#ffffff" font-weight="700">Complete simulated record</text>
+    <text x="56" y="205" font-size="24" fill="#e1dafa">Instructions, attempts and effects</text>
+    <path d="M320 232 L320 264 L176 264 L176 294" fill="none" stroke="#625a7c" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M320 264 L464 264 L464 294" fill="none" stroke="#625a7c" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="32" y="304" width="272" height="158" rx="14" fill="#e8f5f0" stroke="#39775f" stroke-width="2"/>
+    <text x="52" y="343" font-size="25" fill="#245440" font-weight="700">ENGINEERING</text>
+    <text x="52" y="386" font-size="29" fill="#24232b">What happened?</text>
+    <text x="52" y="425" font-size="23" fill="#3b5146">Inspect the full record.</text>
+    <rect x="336" y="304" width="272" height="158" rx="14" fill="#eeeafa" stroke="#7968bc" stroke-width="2"/>
+    <text x="356" y="343" font-size="25" fill="#5544b5" font-weight="700">REVIEW PACKET</text>
+    <text x="356" y="386" font-size="29" fill="#24232b">What is visible?</text>
+    <text x="356" y="425" font-size="23" fill="#514962">Some records withheld.</text>
+    <path d="M472 462 L472 501" fill="none" stroke="#625a7c" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="32" y="510" width="576" height="113" rx="14" fill="#ffffff" stroke="#7968bc" stroke-width="2"/>
+    <text x="56" y="552" font-size="29" fill="#24232b" font-weight="700">Which claim is warranted?</text>
+    <text x="56" y="591" font-size="24" fill="#514962">CEC and checklist receive the same packet.</text>
+    <path d="M176 462 L176 484" fill="none" stroke="#39775f" stroke-width="3"/>
+    <circle cx="176" cy="491" r="7" fill="#39775f"/>
+    <text x="32" y="671" font-size="26" fill="#24232b" font-weight="700">A hidden successful outcome</text>
+    <text x="32" y="706" font-size="26" fill="#24232b">cannot supply missing review evidence.</text>
+    <text x="32" y="738" font-size="20" fill="#5d5768">Authored design • no execution or review result</text>
+  </g>
+</svg>

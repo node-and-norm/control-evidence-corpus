@@ -5,7 +5,7 @@ The baseline is reconstructed temporarily from Git, never archived twice in the
 checkout. Normalize only client timestamps, their chain hashes and temp paths.
 """
 from __future__ import annotations
-import argparse,copy,hashlib,importlib.util,json,os,socket,subprocess,sys,tempfile
+import argparse,copy,hashlib,importlib.util,json,os,runpy,socket,subprocess,sys,tempfile
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
@@ -110,8 +110,9 @@ def compare(*,expect_installed=False,baseline_dir=None):
  assert SHA((ROOT/'src/cec_agents/tracing.py').read_bytes())==layout['baseline_modules']['catholic-ai-pilot/_tools/prompt_trace.py']
  checks.append('trace-implementation-identical-bytes')
  provenance=json.loads((ROOT/'catholic-ai-pilot/_provenance/runtime-refactor.json').read_text())
- for rel,sha in provenance['protected_file_sha256'].items():assert SHA((ROOT/rel).read_bytes())==sha,rel
- checks.append('all-baseline-evidence-and-root-readers-unchanged')
+ custody=runpy.run_path(str(ROOT/'scripts/check_catholic_pilot.py'))['check_runtime_custody']
+ custody(ROOT)
+ checks.append('all-baseline-evidence-and-original-reader-content-preserved')
  return {'kind':'engineering_refactor_validation','baseline_commit':BASE,'checks':checks,'checks_passed':len(checks),'package_path':str(location),'installed_wheel_required':expect_installed,'normalized_fields':provenance['normalization_scope'],'live_model_calls':0,'research_service_calls':0,'independent_research_validation':False,'original_40_master_cells_unchanged':True}
 
 def main():

@@ -75,6 +75,10 @@
     {
       "path": "catholic-ai-pilot/17_Agent_Team_and_Assurance.ipynb",
       "title": "Spec-driven agent team, assurance and disclosure"
+    },
+    {
+      "path": "catholic-ai-pilot/18_Human_Control_and_Civilian_Protection.ipynb",
+      "title": "Human control and civilian protection"
     }
   ],
   "source_documents": [
@@ -320,5 +324,16 @@
   "transformation": "Full source text retained in provenance; notebook link retargeting only. JSON values displayed without inferred judgments.",
   "root_readme_exception": "One exact navigation block only; original remainder must match the baseline blob.",
   "maintenance_edition": "1.1.0-consolidation",
-  "current_source": "native_notebooks_with_hash_verified_evidence"
+  "current_source": "native_notebooks_with_hash_verified_evidence",
+  "current_extensions": [
+    {
+      "plan_id": "CEC-CIVILIAN-SANDBOX-20261128",
+      "chapter": "catholic-ai-pilot/18_Human_Control_and_Civilian_Protection.ipynb",
+      "design_path": "catholic-ai-pilot/_plans/civilian-protection-sandbox.json",
+      "design_sha256": "eadaedc0e4fc12a9d8f6308f6c07e03f11da2aef031c15fa3d704ed43ae1ff3f",
+      "status": "exploratory_design_documented",
+      "execution_status": "not_executed",
+      "new_research_results": false
+    }
+  ]
 }

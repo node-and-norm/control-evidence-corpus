@@ -1,6 +1,6 @@
 """Architecture regression tests; not independent safety or research validation."""
 from pathlib import Path
-import ast,copy,hashlib,importlib.util,json,os,tempfile,unittest
+import ast,copy,hashlib,importlib.util,json,os,runpy,tempfile,unittest
 ROOT=Path(__file__).resolve().parents[1]
 HAS_GRAPH=importlib.util.find_spec('langgraph') is not None
 class PackageStaticTests(unittest.TestCase):
@@ -12,8 +12,8 @@ class PackageStaticTests(unittest.TestCase):
   self.assertIn('from cec_agents.tracing import',shim)
   self.assertNotIn('def record_call(',shim)
  def test_no_archived_evidence_changed(self):
-  p=json.loads((ROOT/'catholic-ai-pilot/_provenance/runtime-refactor.json').read_text())
-  for rel,expected in p['protected_file_sha256'].items():self.assertEqual(hashlib.sha256((ROOT/rel).read_bytes()).hexdigest(),expected,rel)
+  custody=runpy.run_path(str(ROOT/'scripts/check_catholic_pilot.py'))['check_runtime_custody']
+  self.assertGreater(custody(ROOT),60)
  def test_no_duplicate_spec_prompts(self):
   for f in (ROOT/'src/cec_agents').rglob('*'):
    if f.is_file():self.assertNotIn(f.suffix,{'.json','.ipynb','.yaml','.yml'})
