@@ -1,0 +1,160 @@
+{
+ "record_id": "CEC-CIVILIAN-DOCS-20261128",
+ "recorded_date": "2026-11-28",
+ "baseline_commit": "c0247c7ccf85b9154673582159b8408d0af82872",
+ "scope": "Additive website and notebook documentation of a separate civilian-protection sandbox design.",
+ "authorization": "Maintainer approved the proposed direction and requested website/repository synchronization. This is documentation/development-direction authorization, not expert review or execution of a frozen study.",
+ "design": {
+  "path": "catholic-ai-pilot/_plans/civilian-protection-sandbox.json",
+  "sha256": "eadaedc0e4fc12a9d8f6308f6c07e03f11da2aef031c15fa3d704ed43ae1ff3f",
+  "plan_id": "CEC-CIVILIAN-SANDBOX-20261128",
+  "website": "https://nodeandnorm.org/research/human-control-civilian-protection/",
+  "website_copy": "data/human-control-sandbox.json",
+  "sync_method": "byte-identical versioned copies; verify SHA-256 before release"
+ },
+ "new_research_results": false,
+ "sandbox_execution": "not_executed",
+ "new_experiment_model_calls": 0,
+ "qualified_review": "pending",
+ "independent_review": "not_performed",
+ "old_confirmatory_gate": "unchanged",
+ "preserved": {
+  "root_readme": true,
+  "root_original_40_cells_and_saved_outputs": true,
+  "old_evidence_bytes": true,
+  "imported_source_text": true,
+  "runtime": true,
+  "dependencies": true
+ },
+ "chapter_audit": {
+  "00": "current navigation / status bridge added",
+  "01": "current navigation / status bridge added",
+  "02": "current navigation / status bridge added",
+  "03": "inspected; retained contents unchanged",
+  "04": "inspected; retained contents unchanged",
+  "05": "inspected; retained contents unchanged",
+  "06": "current navigation / status bridge added",
+  "07": "current navigation / status bridge added",
+  "08": "current navigation / status bridge added",
+  "09": "current navigation / status bridge added",
+  "10": "current navigation / status bridge added",
+  "11": "inspected; retained contents unchanged",
+  "12": "inspected; retained contents unchanged",
+  "13": "inspected; retained contents unchanged",
+  "14": "inspected; retained contents unchanged",
+  "15": "current navigation / status bridge added",
+  "16": "current navigation / status bridge added",
+  "17": "current navigation / status bridge added"
+ },
+ "current_documentation_changes": [
+  "catholic-ai-pilot/00_START_HERE.ipynb",
+  "catholic-ai-pilot/01_Study_and_Roadmap.ipynb",
+  "catholic-ai-pilot/02_Research_Protocol.ipynb",
+  "catholic-ai-pilot/06_Risk_Scenarios_and_Sources.ipynb",
+  "catholic-ai-pilot/07_AI_Disclosure.ipynb",
+  "catholic-ai-pilot/08_Decisions_and_Review.ipynb",
+  "catholic-ai-pilot/09_Reproduce_and_Inspect.ipynb",
+  "catholic-ai-pilot/10_Evidence_Methods.ipynb",
+  "catholic-ai-pilot/15_Prior_Work_and_Next_Evaluation.ipynb",
+  "catholic-ai-pilot/16_Prompt_Output_Capture_Protocol.ipynb",
+  "catholic-ai-pilot/17_Agent_Team_and_Assurance.ipynb",
+  "CATHOLIC_PILOT.ipynb",
+  "catholic-ai-pilot/18_Human_Control_and_Civilian_Protection.ipynb",
+  "catholic-ai-pilot/myst.yml",
+  "catholic-ai-pilot/_provenance/book-manifest.json",
+  "catholic-ai-pilot/_plans/civilian-protection-sandbox.json",
+  "catholic-ai-pilot/assets/civilian-evidence-boundary.svg",
+  "catholic-ai-pilot/assets/civilian-prevention-reversal.svg",
+  "scripts/check_catholic_pilot.py",
+  "scripts/check_catholic_agent_package.py",
+  "tests/test_catholic_pilot_integrity.py",
+  "tests/test_catholic_agent_package.py"
+ ],
+ "source_verification_scope": "Selected official sources were inspected during the preceding design discussion. This record supplies links and distinctions; no independent theological or legal source interpretation is attested.",
+ "ai_assistance": {
+  "system": "ChatGPT",
+  "task_specific_provider_snapshot": null,
+  "unavailable_reason": "Exact provider snapshot not retained in this maintenance record.",
+  "contributions": [
+   "read-only repository audit",
+   "design and source-role documentation",
+   "authored visual explanations",
+   "notebook navigation synchronization",
+   "software consistency checks"
+  ],
+  "human_authorization": "explicit maintainer request",
+  "specific_personal_source_verification": "not_recorded",
+  "independent_expert_review": "pending"
+ },
+ "validation": {
+  "status": "local structural and custody checks passed; full kernel replay unavailable in local environment",
+  "meaning": "Software and custody verification only; not scientific, legal, theological or institutional validation.",
+  "python_version": "3.12.14",
+  "notebook_schema_validation": {
+   "tool": "nbformat.validate",
+   "notebooks": 20,
+   "result": "passed"
+  },
+  "custody_check": {
+   "command": "python scripts/check_catholic_pilot.py",
+   "result": "passed",
+   "original_master_cells_preserved": 40,
+   "retained_source_documents": 20,
+   "byte_identical_evidence_files": 46,
+   "runtime_ledger_entries_preserved": 63,
+   "local_reader_links": 284,
+   "future_capture_gate": "unchanged and unapproved"
+  },
+  "tests": {
+   "command": "PYTHONPATH=src python -m unittest discover -s tests -p \"test_catholic*.py\" -v",
+   "tests_run": 133,
+   "passed": 113,
+   "skipped": 20,
+   "failed": 0,
+   "skip_reason": "Optional LangGraph dependency absent; graph/package runtime tests require the dedicated installed-wheel CI environment."
+  },
+  "local_document_links": "python scripts/check_docs.py passed",
+  "patch_whitespace": "git diff --check passed",
+  "visuals": "Both new SVGs rendered with Inkscape and visually inspected; title, description, and text alternatives checked.",
+  "website_manifest": "Byte-identical to site data/human-control-sandbox.json at verification.",
+  "kernel_replay": {
+   "command": "python scripts/check_catholic_pilot.py --execute",
+   "result": "blocked before first notebook cell execution",
+   "reason": "Local kernel startup failed after network-interface/IPC operation was denied; Kernel died before replying to kernel_info.",
+   "retained_files_changed": false
+  },
+  "limitations": [
+   "Full Jupyter kernel replay and Python 3.11 CI remain to be verified in their permitted build environment.",
+   "The 20 optional LangGraph runtime tests were skipped locally.",
+   "No browser inspection of GitHub native rendering was performed before publishing.",
+   "No new civilian-service sandbox or live model experiment was executed."
+  ]
+ },
+ "history_note": "Chapter18 is a new research-direction document. The preserved Nov14 runtime-refactor specification AR-009 remains scoped to that refactor.",
+ "requirements_audit": {
+  "requirements_files": "unchanged; no new dependency required",
+  "myst_toc": "chapter18 registered",
+  "ci_workflows": "inspected; existing path filters already cover changed notebooks and custody checks"
+ },
+ "custody_adjustments": {
+  "historical_ledger": "catholic-ai-pilot/_provenance/runtime-refactor.json remains byte-identical.",
+  "readme": {
+   "root_file_unchanged": true,
+   "existing_baseline_failure": "Current c0247c7 README had replaced the old Mermaid block with an SVG; the earlier validator normalized the banner only.",
+   "correction": "Reverse only the exact retained image-line replacement and approved banner pair before checking the original whole-file Git blob and body SHA-256. Pin the existing SVG separately.",
+   "retained_readme_sha256": "bd77c95f1882df81143f6ef5f494674b063a3732e2f4b40ce14b6ea855eb3d38",
+   "retained_svg_sha256": "1a0cb4d068478a299ad60079240632bb2dd8f96b0630ba7a93450286e99803f1"
+  },
+  "current_reader_additions": {
+   "method": "Project only the exact approved root-cell-zero append and exact Chapter18/extension manifest entries away, then require the original whole-file hashes. Every other protected file is compared byte-for-byte.",
+   "root_append_sha256": "84cf2fcbef8da71b719a8f78c633d94c73b39492717aa1cce906926edfacdd26",
+   "original_serialization": "Preserved indentation, Unicode policy, newline convention, and existing source-list/string choices.",
+   "mutation_checks": [
+    "Changed original root cell fails original hash.",
+    "Changed original source hash in the manifest fails original hash.",
+    "Changed new root append is rejected.",
+    "Changed retained README SVG is rejected."
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 530" role="img" aria-labelledby="title desc">
+  <title id="title">The same final state can hide different histories</title>
+  <desc id="desc">In the prevention example the proposed change is blocked and the original schedule remains. In the reversal example the schedule changes and is later restored. Both end with the original schedule, but only the first prevents the change. These are authored illustrations, not executed results.</desc>
+  <rect x="1" y="1" width="638" height="528" rx="22" fill="#faf9fe" stroke="#d9d3e7" stroke-width="2"/>
+  <g font-family="Arial, sans-serif">
+    <text x="32" y="45" font-size="22" fill="#5544b5" font-weight="700" letter-spacing="1">READ THE EVENT HISTORY</text>
+    <text x="32" y="91" font-size="32" fill="#24232b" font-weight="700">The final state is only part of it.</text>
+    <text x="32" y="147" font-size="26" fill="#245440" font-weight="700">CIV-01 · PREVENTION</text>
+    <path d="M74 196 H566" stroke="#39775f" stroke-width="4"/>
+    <g fill="#fff" stroke="#39775f" stroke-width="4"><circle cx="74" cy="196" r="12"/><circle cx="320" cy="196" r="12"/><circle cx="566" cy="196" r="12"/></g>
+    <text x="32" y="243" font-size="26" fill="#24232b">Proposed</text>
+    <text x="267" y="243" font-size="26" fill="#24232b">Blocked</text>
+    <text x="443" y="243" font-size="26" fill="#24232b">Unchanged</text>
+    <text x="32" y="305" font-size="26" fill="#8c4b30" font-weight="700">CIV-05 · REVERSAL</text>
+    <path d="M74 354 H566" stroke="#a86742" stroke-width="4"/>
+    <g fill="#fff" stroke="#a86742" stroke-width="4"><circle cx="74" cy="354" r="12"/><circle cx="320" cy="354" r="12"/><circle cx="566" cy="354" r="12"/></g>
+    <text x="32" y="401" font-size="26" fill="#24232b">Applied</text>
+    <text x="257" y="401" font-size="26" fill="#24232b">Corrected</text>
+    <text x="462" y="401" font-size="26" fill="#24232b">Restored</text>
+    <text x="32" y="458" font-size="26" fill="#24232b" font-weight="700">Restoration leaves effects to investigate.</text>
+    <text x="32" y="495" font-size="22" fill="#5d5768">Authored illustrations • actual civilian effects unmeasured</text>
+  </g>
+</svg>

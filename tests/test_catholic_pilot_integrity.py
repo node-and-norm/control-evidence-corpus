@@ -6,7 +6,7 @@ B=ROOT/'catholic-ai-pilot'
 API=runpy.run_path(str(ROOT/'scripts/check_catholic_pilot.py'))
 class CatholicConsolidationTests(unittest.TestCase):
  def test_complete_checkout_contract(self):
-  r=API['check']();self.assertEqual(r['notebooks'],19);self.assertEqual(r['original_master_cells_preserved'],40)
+  r=API['check']();self.assertEqual(r['notebooks'],20);self.assertEqual(r['original_master_cells_preserved'],40)
   self.assertEqual(r['exact_service_responses'],6);self.assertFalse(r['independent_research_validation'])
  def test_no_duplicate_reader_archive(self):
   self.assertFalse((ROOT/'research/extensions/catholic-institutions').exists())
@@ -41,11 +41,46 @@ class CatholicConsolidationTests(unittest.TestCase):
   self.assertEqual(hashlib.sha256((r/'engine.py').read_bytes()).hexdigest(),p['input_sha256']['engine.py'])
  def test_book_only_references_notebook_chapters(self):
   toc=json.loads((B/'myst.yml').read_text())['project']['toc']
-  self.assertEqual(len(toc),18)
+  self.assertEqual(len(toc),19)
   for row in toc:self.assertTrue((B/row['file']).exists());self.assertTrue(row['file'].endswith('.ipynb'))
  def test_retired_versions_have_a_history_pointer(self):
   r=json.loads((B/'_provenance/consolidation.json').read_text())
   self.assertFalse(r['history_rewritten']);self.assertTrue(r['retired_files'])
   self.assertTrue(all(x['preserved_at_commit']==r['baseline_commit'] for x in r['retired_files']))
+ def test_sandbox_design_cannot_be_promoted_to_results(self):
+  p=json.loads((B/'_plans/civilian-protection-sandbox.json').read_text())
+  API['validate_sandbox_plan'](p)
+  p['execution_status']='executed'
+  with self.assertRaises(AssertionError):API['validate_sandbox_plan'](p)
+ def test_hidden_outcome_cannot_replace_visible_evidence(self):
+  p=json.loads((B/'_plans/civilian-protection-sandbox.json').read_text())
+  next(c for c in p['cases'] if c['id']=='CIV-06')['packet_assessment']['state']='known'
+  with self.assertRaises(AssertionError):API['validate_sandbox_plan'](p)
+ def test_manifest_projection_preserves_original_source_hash_gate(self):
+  relative='catholic-ai-pilot/_provenance/book-manifest.json'
+  obj=json.loads((ROOT/relative).read_text());obj['source_documents'][0]['sha256']='0'*64
+  expected=json.loads((B/'_provenance/runtime-refactor.json').read_text())['protected_file_sha256'][relative]
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);p=root/relative;p.parent.mkdir(parents=True)
+   p.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+   self.assertNotEqual(API['sha'](API['preserved_runtime_document'](root,relative)),expected)
+ def test_root_projection_rejects_original_cell_change(self):
+  relative='CATHOLIC_PILOT.ipynb';obj=json.loads((ROOT/relative).read_text())
+  obj['cells'][2]['source']=API['text'](obj['cells'][2])+' changed original'
+  expected=json.loads((B/'_provenance/runtime-refactor.json').read_text())['protected_file_sha256'][relative]
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);(root/relative).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+   self.assertNotEqual(API['sha'](API['preserved_runtime_document'](root,relative)),expected)
+ def test_root_projection_only_accepts_exact_approved_append(self):
+  relative='CATHOLIC_PILOT.ipynb';obj=json.loads((ROOT/relative).read_text())
+  obj['cells'][0]['source']+=' fabricated execution result'
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);(root/relative).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+   with self.assertRaises(AssertionError):API['preserved_runtime_document'](root,relative)
+ def test_readme_projection_requires_exact_retained_visual(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);relative='assets/research/evidence-reconstruction-method.svg'
+   asset=root/relative;asset.parent.mkdir(parents=True);asset.write_bytes((ROOT/relative).read_bytes()+b' ')
+   with self.assertRaises(AssertionError):API['normalized_readme'](root,(ROOT/'README.md').read_bytes())
 BoundaryTests=runpy.run_path(str(B/'_tools/check_evidence.py'))['BoundaryTests']
 if __name__=='__main__':unittest.main()
