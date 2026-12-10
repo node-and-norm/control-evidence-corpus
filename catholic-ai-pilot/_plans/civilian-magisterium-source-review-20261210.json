@@ -1,0 +1,53 @@
+{
+  "schema": "cec-civilian-source-preparation/0.1",
+  "record_id": "CIV-SOURCE-20261210",
+  "created_date": "2026-12-10",
+  "timezone": "America/New_York",
+  "status": "prospective_exploratory_source_preparation",
+  "base_commit": "e1cf377be351c7998c874882c976ce381b611b17",
+  "purpose": "Cross-check the Catholic sources already cited by the civilian-service design and expose the step from source language to researcher-authored requirements.",
+  "authorization_scope": "The user requested continuation of this study, explicitly requested Magisterium cross-checking, and asked to reconcile the earlier Website and CEC repo w/Jev conversation. This authorizes source preparation; it supplies no qualified reviewer attestation or confirmatory study approval.",
+  "study_objects": [
+    "CEC-CIVILIAN-SANDBOX-20261128",
+    "CIV-R1-20261128",
+    "PROP-CONTROL-01"
+  ],
+  "method": [
+    "Use the connected Magisterium search tool to locate relevant passages and fetch only identifiers returned by those searches.",
+    "Record exact caller-visible requests before invocation and caller-visible results/errors after return in a private source-work record; preserve failures and alternative returned locators.",
+    "Compare each selected fetched title, reference and passage with the official publisher's text. Do not substitute expected locators or treat two copies of a document as independent corroboration.",
+    "Publish source metadata, hashes, original concise paraphrases, unresolved access and researcher interpretations; exclude full third-party source text from the public repository pending source-specific redistribution review.",
+    "Separate textual support, contextual transfer, proposed technical requirements and actual sandbox observations. No theological approval, legal applicability or real-world benefit is inferred.",
+    "Add a dated source-review appendix to the existing notebook, preserving the recorded design, original six executions and prior parish observations."
+  ],
+  "queries": [
+    {
+      "id": "Q1",
+      "query": "Antiqua et Nova paragraphs 44 45 46 human responsibility accountability AI delegation decision making moral judgment"
+    },
+    {
+      "id": "Q2",
+      "query": "Antiqua et Nova paragraphs 99 100 101 102 103 human control warfare autonomous weapons responsibility decisions human life"
+    },
+    {
+      "id": "Q3",
+      "query": "Magnifica Humanitas paragraph 105 identifiable responsibility explanation monitoring challenge remedy algorithmic decisions"
+    },
+    {
+      "id": "Q4",
+      "query": "Magnifica Humanitas paragraphs 198 199 200 artificial intelligence war civilian protection irreversible decisions human judgment"
+    }
+  ],
+  "selection_rule": "Select returned passages with explicit relevance to the plan's cited loci. Up to three fetches per query; retain unresolved identities and stop at the fixed budget. Nearby contextual passages may be recorded with their actual locators.",
+  "budget": {
+    "max_search_calls": 4,
+    "max_fetch_calls": 12,
+    "max_total_magisterium_calls": 16,
+    "automatic_retries": 0
+  },
+  "stopping_rule": "Stop when each cited source group has an inspected returned passage plus an official-source comparison, or when the fixed call budget is exhausted. Missing passages remain unresolved.",
+  "classification": "Unscored source research; not a model-answer evaluation, a confirmatory run, a fresh holdout or an independent review.",
+  "capture_limit": "This source work uses the chat connector directly. It is not routed through the repository's approved confirmatory runner and must never be described as having passed that runner's capture or promotion gate. Caller-visible JSON is not raw HTTP bytes; provider-internal retrieval, hidden prompts and model/version settings are unavailable unless returned.",
+  "runtime_changes": "None. LocalPacketAdapter, fixture mode, prospective confirmatory gate and six original simulation conditions remain unchanged.",
+  "review_status": "AI-assisted textual and source-identity checking only; qualified interpretation and applicability review pending."
+}

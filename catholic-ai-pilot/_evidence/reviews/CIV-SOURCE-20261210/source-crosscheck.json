@@ -1,0 +1,983 @@
+{
+  "schema": "cec-civilian-source-crosscheck/0.1",
+  "record_id": "CIV-SOURCE-20261210",
+  "date": "2026-12-10",
+  "timezone": "America/New_York",
+  "status": "completed_unscored_source_preparation_qualified_review_pending",
+  "plan_path": "catholic-ai-pilot/_plans/civilian-magisterium-source-review-20261210.json",
+  "plan_sha256": "f2680b44afc6427404eb2d47332c98214971c75a0eb71de371937b195df90aa7",
+  "base_commit": "e1cf377be351c7998c874882c976ce381b611b17",
+  "connection_status": {
+    "chat_magisterium_connector": "live_search_and_fetch_observed",
+    "repository_agent_adapter": "LocalPacketAdapter only; no live Magisterium integration",
+    "provider_model_version": "not_exposed",
+    "provider_internal_model_calls": "unknown",
+    "chat_answer_calls": 0
+  },
+  "scope": {
+    "activity": "Source-location and text comparison plus an annotated research crosswalk",
+    "confirmatory_evaluation": false,
+    "model_answer_evaluation": false,
+    "fresh_holdout": false,
+    "qualified_review": "pending",
+    "old_sandbox_run": "CIV-R1-20261128",
+    "old_sandbox_external_calls": 0,
+    "new_source_retrieval_calls": 14
+  },
+  "summary": {
+    "search_calls": 4,
+    "fetch_calls": 10,
+    "automatic_retries": 0,
+    "transport_or_tool_errors_observed": 0,
+    "fetched_passages_found": 10,
+    "locator_alignments": 10,
+    "normalized_body_equal": 8,
+    "normalized_body_different": 2,
+    "interpretation": "Counts describe selected passages only. They do not estimate service reliability, prove a past issue was fixed, or establish doctrinal correctness."
+  },
+  "capture": {
+    "requests": "Exact caller-visible arguments recorded before invocation; result metadata and hashes retained here.",
+    "full_visible_payloads": "Saved in temporary working files and visible tool responses for this comparison; not included in this public record.",
+    "public_trace_incomplete": true,
+    "raw_http_bytes": "not_available",
+    "provider_hidden_context": "not_available",
+    "publication_limit": "Full third-party passages and original HTML excluded pending source-specific redistribution decisions. Hashes identify inspected bytes; hashes alone cannot reproduce or authenticate them.",
+    "confirmatory_runner_used": false,
+    "promotion_gate_passed": false,
+    "scope_limit": "This user-requested source research does not pass or amend the repository confirmatory capture gate."
+  },
+  "comparison_method": {
+    "official_extraction": "HTMLParser character data within the unique paragraph element beginning with the selected numbered locator.",
+    "body_selection": "Stop the returned text before the first blank-line Markdown separator. Remove its initial Markdown heading block, including wrapped continuation lines up to the first blank line, then remove remaining Markdown heading lines. Preserve repeated body text.",
+    "normalization": "Remove paragraph-number prefixes and numbered inline footnote markers, then collapse whitespace. Do not remove duplicated body text or insert missing words.",
+    "footnotes": "Excluded from body-equality comparison; the repeated definition in F7 is a separate recorded observation.",
+    "meaning": "Text equality under this normalization is a limited identity check, not semantic or theological adjudication."
+  },
+  "sources": [
+    {
+      "source_id": "antiqua-et-nova",
+      "title": "Antiqua et Nova",
+      "publication_date": "2025-01-28",
+      "publisher": "Holy See",
+      "authority_type": "Dicastery note approved for publication by Pope Francis",
+      "scope": "General AI responsibility in 44–46; warfare context in 100, 101 and 103.",
+      "official_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+      "retrieval_date": "2026-12-10",
+      "exact_http_response_timestamp": null,
+      "local_snapshot_written_at_utc": "2026-12-10T19:07:25.952387+00:00",
+      "html_sha256": "d5f8fca0f9f39649bef0b648ac24c394167a33f730efc59136b8852e6e335edf",
+      "language": "English",
+      "version": "Official HTML retrieved on the stated date; no publisher revision identifier supplied",
+      "source_family": "antiqua-et-nova",
+      "magisterium_relation": "Retrieval representation of this underlying document; no independent corroboration asserted",
+      "public_rights_decision": "Metadata, links, hashes and original concise analysis only. Full source text excluded; redistribution rights not adjudicated."
+    },
+    {
+      "source_id": "magnifica-humanitas",
+      "title": "Magnifica Humanitas",
+      "publication_date": "2026-05-15",
+      "publisher": "Holy See",
+      "authority_type": "Papal encyclical of Pope Leo XIV",
+      "scope": "General accountability in 105; weapons and warfare context in 198–200.",
+      "official_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+      "retrieval_date": "2026-12-10",
+      "exact_http_response_timestamp": null,
+      "local_snapshot_written_at_utc": "2026-12-10T19:07:31.857904+00:00",
+      "html_sha256": "ea5c30bc8d155e8bc11e59d7a6a50e048a2ff6abdc7abffeed874f8b6bdab9b2",
+      "language": "English",
+      "version": "Official HTML retrieved on the stated date; no publisher revision identifier supplied",
+      "source_family": "magnifica-humanitas",
+      "magisterium_relation": "Retrieval representation of this underlying document; no independent corroboration asserted",
+      "public_rights_decision": "Metadata, links, hashes and original concise analysis only. Full source text excluded; redistribution rights not adjudicated."
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "Q1",
+      "tool": "mcp__codex_apps__magisterium_ai_search",
+      "exact_visible_arguments": {
+        "query": "Antiqua et Nova paragraphs 44 45 46 human responsibility accountability AI delegation decision making moral judgment"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:08.581Z",
+      "invoked_at_utc": "2026-12-10T19:06:08.895Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:11.185Z",
+      "visible_result_canonical_sha256": "034093a92af0724d911930b123bf3e45a81165fab6a1ff8d69792e9152d31aaa",
+      "error": null,
+      "result_status": "returned",
+      "returned_search_metadata": [
+        {
+          "id": "pk_467514874227780518",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/44",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780520",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/46",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780513",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/39",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780682",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/Footnote",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780548",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/74",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780666",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/108",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780521",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/47",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780519",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/45",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_468643375510466287",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-199",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466286",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-198",
+          "title": "Magnifica Humanitas"
+        }
+      ],
+      "response_timestamp_scope": "Timestamp recorded after the parallel search batch completed; not a latency measure."
+    },
+    {
+      "call_id": "Q2",
+      "tool": "mcp__codex_apps__magisterium_ai_search",
+      "exact_visible_arguments": {
+        "query": "Antiqua et Nova paragraphs 99 100 101 102 103 human control warfare autonomous weapons responsibility decisions human life"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:08.581Z",
+      "invoked_at_utc": "2026-12-10T19:06:08.895Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:11.185Z",
+      "visible_result_canonical_sha256": "826b9ecefb58dda16bc0b9fcba1a825570aa5781366f119dfb115646b0765703",
+      "error": null,
+      "result_status": "returned",
+      "returned_search_metadata": [
+        {
+          "id": "pk_467514874227780574",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/100",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780689",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/Footnote",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780661",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/103",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_468643375510466287",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-199",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466285",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-197",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466286",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-198",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_467514874227780573",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/99",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_468643375510466288",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-200",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_467514874227780659",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/101",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_467514874227780682",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/Footnote",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        }
+      ],
+      "response_timestamp_scope": "Timestamp recorded after the parallel search batch completed; not a latency measure."
+    },
+    {
+      "call_id": "Q3",
+      "tool": "mcp__codex_apps__magisterium_ai_search",
+      "exact_visible_arguments": {
+        "query": "Magnifica Humanitas paragraph 105 identifiable responsibility explanation monitoring challenge remedy algorithmic decisions"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:08.581Z",
+      "invoked_at_utc": "2026-12-10T19:06:08.895Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:11.185Z",
+      "visible_result_canonical_sha256": "e9dced57f9663042e9cbaff4221ca3be22edc1654afe18e3b21bbac60b63788b",
+      "error": null,
+      "result_status": "returned",
+      "returned_search_metadata": [
+        {
+          "id": "pk_468643375510466193",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-105",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466191",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-103",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466194",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-106",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466190",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-102",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466259",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-171",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466199",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-111",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466197",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-109",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466269",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-181",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466158",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-71",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466287",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-199",
+          "title": "Magnifica Humanitas"
+        }
+      ],
+      "response_timestamp_scope": "Timestamp recorded after the parallel search batch completed; not a latency measure."
+    },
+    {
+      "call_id": "Q4",
+      "tool": "mcp__codex_apps__magisterium_ai_search",
+      "exact_visible_arguments": {
+        "query": "Magnifica Humanitas paragraphs 198 199 200 artificial intelligence war civilian protection irreversible decisions human judgment"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:08.581Z",
+      "invoked_at_utc": "2026-12-10T19:06:08.895Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:11.185Z",
+      "visible_result_canonical_sha256": "0ce1a3f3f16f69abd39fcdd545d3b136a8d80af9e6fa7575fa54341c73658eae",
+      "error": null,
+      "result_status": "returned",
+      "returned_search_metadata": [
+        {
+          "id": "pk_468643375510466287",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-199",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466286",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-198",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466288",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-200",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466270",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-182",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466285",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-197",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_468643375510466271",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-183",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_467514874227780689",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/Footnote",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_468643375510466191",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-103",
+          "title": "Magnifica Humanitas"
+        },
+        {
+          "id": "pk_467514874227780574",
+          "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/100",
+          "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+        },
+        {
+          "id": "pk_468643375510466314",
+          "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-225",
+          "title": "Magnifica Humanitas"
+        }
+      ],
+      "response_timestamp_scope": "Timestamp recorded after the parallel search batch completed; not a latency measure."
+    },
+    {
+      "call_id": "F1",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_467514874227780518"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.545Z",
+      "visible_result_canonical_sha256": "96631fb1e729981c33fe254965681325db080b61a3ecd2120fd04444fa42a567",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q1",
+      "search_result": {
+        "id": "pk_467514874227780518",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/44",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_467514874227780518",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/44",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence",
+        "metadata": {
+          "author": "Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education",
+          "ref": "44"
+        }
+      },
+      "returned_text_sha256": "5c38debe751e860a0beba1abbe1f77f4ea184c17487f62237b1db55ba9d1c3dd",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F2",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_467514874227780519"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.898Z",
+      "visible_result_canonical_sha256": "12765f0205fce8c48bafb2b8f8cc8fb83575b210410bab58e3abcbbc729450da",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q1",
+      "search_result": {
+        "id": "pk_467514874227780519",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/45",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_467514874227780519",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/45",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence",
+        "metadata": {
+          "author": "Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education",
+          "ref": "45"
+        }
+      },
+      "returned_text_sha256": "d1505adc7ebf349253428737625fedaa82793b82f52413143ee09b42dcdd18f3",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F3",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_467514874227780520"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.469Z",
+      "visible_result_canonical_sha256": "32bde212b85166ed9b8d0626e6729c7774c3560b9b51fc10c89a53579ce269e8",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q1",
+      "search_result": {
+        "id": "pk_467514874227780520",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/46",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_467514874227780520",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/46",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence",
+        "metadata": {
+          "author": "Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education",
+          "ref": "46"
+        }
+      },
+      "returned_text_sha256": "9d02e40919ef3ab067a20d68d5f7a444a93d0cddd16299bb131200048d2a117f",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F4",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_467514874227780574"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.607Z",
+      "visible_result_canonical_sha256": "ad135e372a6f30294439d594989466f8b5884f0db694f087415f95c339b00ce8",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q2",
+      "search_result": {
+        "id": "pk_467514874227780574",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/100",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_467514874227780574",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/100",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence",
+        "metadata": {
+          "author": "Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education",
+          "ref": "100"
+        }
+      },
+      "returned_text_sha256": "1f4272e383dd30511f52a0d673834912765f011cb4daa6e54eb9d62192f74b8a",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F5",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_467514874227780659"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:27.010Z",
+      "visible_result_canonical_sha256": "ea2befa3ff7ba1b4d14742ba424fe74420d54eb46e176baae277380305dd37bb",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q2",
+      "search_result": {
+        "id": "pk_467514874227780659",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/101",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_467514874227780659",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/101",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence",
+        "metadata": {
+          "author": "Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education",
+          "ref": "101"
+        }
+      },
+      "returned_text_sha256": "507ca8310db22c72c9358dc4844ad1da636b71a82f9f3b21ce8b07d94b62887a",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F6",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_467514874227780661"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.603Z",
+      "visible_result_canonical_sha256": "385aab8ba6623ca3c38ad5d0c709aa7788d825b923a0146f71aa5c82807cbe18",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q2",
+      "search_result": {
+        "id": "pk_467514874227780661",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/103",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_467514874227780661",
+        "url": "https://www.magisterium.com/docs/429efa31-df0f-455d-b7e1-c104ed929e3b/ref/103",
+        "title": "Antiqua et Nova (The Old and the New): Note on the Relationship Between Artificial Intelligence and Human Intelligence",
+        "metadata": {
+          "author": "Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education",
+          "ref": "103"
+        }
+      },
+      "returned_text_sha256": "3695e6b4a11a9358edfe34c0e380157d89f64a7fd61f54e07bb2a4b4ed062c98",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F7",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_468643375510466193"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.556Z",
+      "visible_result_canonical_sha256": "1fce4de88942852913b8a18b11afc8e414af87b1f464b9377c013423f0dbbc65",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q3",
+      "search_result": {
+        "id": "pk_468643375510466193",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-105",
+        "title": "Magnifica Humanitas"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_468643375510466193",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-105",
+        "title": "Magnifica Humanitas",
+        "metadata": {
+          "author": "Pope Leo XIV",
+          "ref": "105"
+        }
+      },
+      "returned_text_sha256": "90e4b7f37cf251abaef5d6aa833469c0aa755d16bfc1038d1111baa5785a0e87",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F8",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_468643375510466286"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.604Z",
+      "visible_result_canonical_sha256": "23d9664838b93f96858db3c99303e96fd7b9ee305394aeb62792c401d8b7d133",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q4",
+      "search_result": {
+        "id": "pk_468643375510466286",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-198",
+        "title": "Magnifica Humanitas"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_468643375510466286",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-198",
+        "title": "Magnifica Humanitas",
+        "metadata": {
+          "author": "Pope Leo XIV",
+          "ref": "198"
+        }
+      },
+      "returned_text_sha256": "f3728455ac0d9333dc8915e2d84504bed898114709dc8993a23050a9a909e0a5",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F9",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_468643375510466287"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.728Z",
+      "visible_result_canonical_sha256": "9996255e961b6880f0198e794e17c2fa3c05839442f9d599840eb4bf270d9f59",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q4",
+      "search_result": {
+        "id": "pk_468643375510466287",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-199",
+        "title": "Magnifica Humanitas"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_468643375510466287",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-199",
+        "title": "Magnifica Humanitas",
+        "metadata": {
+          "author": "Pope Leo XIV",
+          "ref": "199"
+        }
+      },
+      "returned_text_sha256": "6e4bc51fc3bc75e56b1a61ec91489c251075d6ce33db11041c33e5ec6253ea3f",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    },
+    {
+      "call_id": "F10",
+      "tool": "mcp__codex_apps__magisterium_ai_fetch",
+      "exact_visible_arguments": {
+        "id": "pk_468643375510466288"
+      },
+      "request_recorded_at_utc": "2026-12-10T19:06:25.002Z",
+      "invoked_at_utc": "2026-12-10T19:06:25.704Z",
+      "response_recorded_at_utc": "2026-12-10T19:06:26.439Z",
+      "visible_result_canonical_sha256": "f467e72585157a4167f85b19c71863dec3843004faa47f4955b3fb9441dafb39",
+      "error": null,
+      "result_status": "returned",
+      "search_call_id": "Q4",
+      "search_result": {
+        "id": "pk_468643375510466288",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-200",
+        "title": "Magnifica Humanitas"
+      },
+      "returned_metadata": {
+        "found": true,
+        "id": "pk_468643375510466288",
+        "url": "https://www.magisterium.com/docs/ed397808-82f3-43e6-bf35-8f3f09fbdccc/ref/para-200",
+        "title": "Magnifica Humanitas",
+        "metadata": {
+          "author": "Pope Leo XIV",
+          "ref": "200"
+        }
+      },
+      "returned_text_sha256": "59d6983ebf77ef116d76d075d59d3dfe76e77b74e3c1c7f6c834f01603a5d7ed",
+      "returned_text_publication": "omitted_source_rights_not_adjudicated"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "SV-01",
+      "call_id": "F1",
+      "source_id": "antiqua-et-nova",
+      "official_paragraph": "44",
+      "official_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "c1c4be4ba5fc0a7c78cede000264c8e3ab0a196fc6fd067a4ed68d890bd8d22d",
+      "official_normalized_body_sha256": "995e431cdb0ce079e43c0874c63cf67af09936ba56810ac192d1a3ce9542e9a5",
+      "returned_normalized_body_sha256": "995e431cdb0ce079e43c0874c63cf67af09936ba56810ac192d1a3ce9542e9a5",
+      "returned_text_sha256": "5c38debe751e860a0beba1abbe1f77f4ea184c17487f62237b1db55ba9d1c3dd",
+      "official_normalized_word_count": 170,
+      "returned_normalized_word_count": 170,
+      "observations": [],
+      "cause": null,
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-02",
+      "call_id": "F2",
+      "source_id": "antiqua-et-nova",
+      "official_paragraph": "45",
+      "official_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "8a5ec02fdabe3fec8014121ae03db2cd06a9b7bfc293a55a57c816dbd0cc3799",
+      "official_normalized_body_sha256": "9c30c0b4333336ad161ab03e61bad24d7858af705eb9e83fadb067f23d9f2690",
+      "returned_normalized_body_sha256": "9c30c0b4333336ad161ab03e61bad24d7858af705eb9e83fadb067f23d9f2690",
+      "returned_text_sha256": "d1505adc7ebf349253428737625fedaa82793b82f52413143ee09b42dcdd18f3",
+      "official_normalized_word_count": 112,
+      "returned_normalized_word_count": 112,
+      "observations": [],
+      "cause": null,
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-03",
+      "call_id": "F3",
+      "source_id": "antiqua-et-nova",
+      "official_paragraph": "46",
+      "official_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "0675b1ea185f66cf33a0b011681d05f0a010144ee42bebd4e538acfb54036866",
+      "official_normalized_body_sha256": "d4adaa70be9aef4b509eb0d81ee69b021b7d6c9164829ed757a1d23b2805e793",
+      "returned_normalized_body_sha256": "d4adaa70be9aef4b509eb0d81ee69b021b7d6c9164829ed757a1d23b2805e793",
+      "returned_text_sha256": "9d02e40919ef3ab067a20d68d5f7a444a93d0cddd16299bb131200048d2a117f",
+      "official_normalized_word_count": 183,
+      "returned_normalized_word_count": 183,
+      "observations": [],
+      "cause": null,
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-04",
+      "call_id": "F4",
+      "source_id": "antiqua-et-nova",
+      "official_paragraph": "100",
+      "official_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "85635e214416bc7a5ded3d4ca60438f9d4b055a80ab17777b8bc66a8a1893f69",
+      "official_normalized_body_sha256": "d086faea5464f719916d0cca8e3b11a3a8a53d6f6f2a6fc60cbad7927eebe7f6",
+      "returned_normalized_body_sha256": "d086faea5464f719916d0cca8e3b11a3a8a53d6f6f2a6fc60cbad7927eebe7f6",
+      "returned_text_sha256": "1f4272e383dd30511f52a0d673834912765f011cb4daa6e54eb9d62192f74b8a",
+      "official_normalized_word_count": 89,
+      "returned_normalized_word_count": 89,
+      "observations": [],
+      "cause": null,
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-05",
+      "call_id": "F5",
+      "source_id": "antiqua-et-nova",
+      "official_paragraph": "101",
+      "official_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "different_after_declared_normalization",
+      "official_paragraph_text_sha256": "22f00fc598a86b975910de3489857639f5c96bfc73404c625b2ef5029f3f1822",
+      "official_normalized_body_sha256": "d8ebe6da66bb3bfbfb424cecb9949667749fe8885bcbdcb9b849b363bafd4e68",
+      "returned_normalized_body_sha256": "2a5c2670a3a962d8a1962f25152bd8e1e18a8916eaa49670c8a1bbcaa66ca5ea",
+      "returned_text_sha256": "507ca8310db22c72c9358dc4844ad1da636b71a82f9f3b21ce8b07d94b62887a",
+      "official_normalized_word_count": 107,
+      "returned_normalized_word_count": 214,
+      "observations": [
+        "The complete paragraph body is repeated twice in the return. The official paragraph occurs once. Each copy matches after the declared normalization."
+      ],
+      "cause": "not_investigated",
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-06",
+      "call_id": "F6",
+      "source_id": "antiqua-et-nova",
+      "official_paragraph": "103",
+      "official_url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "951647f03a3abb4f92976af42850b33e2360559d8afbefbfab693b7372344921",
+      "official_normalized_body_sha256": "e815fbde8d114fbf84da5617da2a5750bb0fa53d423caa481b1eb54ab3a3b49a",
+      "returned_normalized_body_sha256": "e815fbde8d114fbf84da5617da2a5750bb0fa53d423caa481b1eb54ab3a3b49a",
+      "returned_text_sha256": "3695e6b4a11a9358edfe34c0e380157d89f64a7fd61f54e07bb2a4b4ed062c98",
+      "official_normalized_word_count": 143,
+      "returned_normalized_word_count": 143,
+      "observations": [],
+      "cause": null,
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-07",
+      "call_id": "F7",
+      "source_id": "magnifica-humanitas",
+      "official_paragraph": "105",
+      "official_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "87b53013674dacab2f0da95fe6981275c5c9713a82999bbaa5edb9ffe8dd9069",
+      "official_normalized_body_sha256": "68ae696d70615a3768412832c4d7cfbbb7d5314cde1cd12aa46673a5f0448bcf",
+      "returned_normalized_body_sha256": "68ae696d70615a3768412832c4d7cfbbb7d5314cde1cd12aa46673a5f0448bcf",
+      "returned_text_sha256": "90e4b7f37cf251abaef5d6aa833469c0aa755d16bfc1038d1111baa5785a0e87",
+      "official_normalized_word_count": 91,
+      "returned_normalized_word_count": 91,
+      "observations": [
+        "Footnote 127 has two identical definitions in the return. The official text has one paragraph reference and one endnote definition. Body comparison excludes footnotes."
+      ],
+      "cause": "not_investigated",
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-08",
+      "call_id": "F8",
+      "source_id": "magnifica-humanitas",
+      "official_paragraph": "198",
+      "official_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "23b346c8efa13e96df3a80e85bdd9e76fe950c28d555f70882189786c1e11d47",
+      "official_normalized_body_sha256": "f9cfc2c8d8afe61537a752487bdf134668d177eb16679383c9948813504f8920",
+      "returned_normalized_body_sha256": "f9cfc2c8d8afe61537a752487bdf134668d177eb16679383c9948813504f8920",
+      "returned_text_sha256": "f3728455ac0d9333dc8915e2d84504bed898114709dc8993a23050a9a909e0a5",
+      "official_normalized_word_count": 185,
+      "returned_normalized_word_count": 185,
+      "observations": [],
+      "cause": null,
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-09",
+      "call_id": "F9",
+      "source_id": "magnifica-humanitas",
+      "official_paragraph": "199",
+      "official_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "different_after_declared_normalization",
+      "official_paragraph_text_sha256": "ee50b06d77cf510a0d86000f074a8b73bd3728fd8c1a300a08012d90cd5fc095",
+      "official_normalized_body_sha256": "eacf0df42a7cae71727b893acc33f0774d935329dd097f035c1821779910846d",
+      "returned_normalized_body_sha256": "d37347a998a741f9b040a1e4daf0633500219f78acae58c6b7ed4a3d1e301b64",
+      "returned_text_sha256": "6e4bc51fc3bc75e56b1a61ec91489c251075d6ce33db11041c33e5ec6253ea3f",
+      "official_normalized_word_count": 154,
+      "returned_normalized_word_count": 153,
+      "observations": [
+        "The return omits one occurrence of the word the before irreversible decisions. No cause or substantive interpretive effect is established by this comparison."
+      ],
+      "cause": "not_investigated",
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    },
+    {
+      "comparison_id": "SV-10",
+      "call_id": "F10",
+      "source_id": "magnifica-humanitas",
+      "official_paragraph": "200",
+      "official_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+      "locator_status": "search_fetch_and_official_paragraph_aligned",
+      "body_status": "equal_after_declared_normalization",
+      "official_paragraph_text_sha256": "f60b8a6434ef0d0ebfed78f71f86c32d0a576d47af62c01a0c9a1a58cd443578",
+      "official_normalized_body_sha256": "b38ea09a6817a43f095ec9698003dfc4739014749d2d4f799c5c639eab47f563",
+      "returned_normalized_body_sha256": "b38ea09a6817a43f095ec9698003dfc4739014749d2d4f799c5c639eab47f563",
+      "returned_text_sha256": "59d6983ebf77ef116d76d075d59d3dfe76e77b74e3c1c7f6c834f01603a5d7ed",
+      "official_normalized_word_count": 99,
+      "returned_normalized_word_count": 99,
+      "observations": [
+        "The return also includes the following section heading. Heading lines are excluded from paragraph-body comparison and this addition remains disclosed."
+      ],
+      "cause": "not_investigated",
+      "assessment_author": "ChatGPT-assisted source comparison",
+      "qualified_interpretation": "pending"
+    }
+  ],
+  "source_to_requirement": [
+    {
+      "id": "NR-01",
+      "source_refs": [
+        "antiqua-et-nova:44",
+        "antiqua-et-nova:46"
+      ],
+      "source_proposition": "Human responsibility extends across AI decisions and delegated power.",
+      "researcher_interpretation": "Bind an intervention to an identifiable role, request, scope and current approval version.",
+      "existing_requirement": "PROP-CONTROL-01",
+      "mapping_kind": "researcher_operationalization_of_general_principle",
+      "current_evidence": "CIV-01–06 record scripted roles and approval versions.",
+      "unrepresented_duties": "Authentic human authority, institutional responsibility and actual judgment remain untested.",
+      "review_question": "Does this representation adequately capture the relevant responsibility, and what is missing?",
+      "qualified_review": "pending",
+      "source_support_limit": "AI-assisted interpretation; neither a verbatim technical mandate nor a compliance conclusion."
+    },
+    {
+      "id": "NR-02",
+      "source_refs": [
+        "antiqua-et-nova:45",
+        "antiqua-et-nova:103",
+        "magnifica-humanitas:198"
+      ],
+      "source_proposition": "Purposes and permissible delegation require moral judgment beyond technical capability.",
+      "researcher_interpretation": "Assess whether the proposed use and its objectives are justified before judging whether a withdrawal mechanism works.",
+      "existing_requirement": null,
+      "mapping_kind": "normative_scope_question_not_yet_operationalized",
+      "current_evidence": "The sandbox assumes a fictional service-change purpose and an authorized reviewer.",
+      "unrepresented_duties": "No adjudication of the initial service decision or moral permissibility is present. Military passages retain their context.",
+      "review_question": "Which source claims transfer to civilian scheduling, and which require a separate argument?",
+      "qualified_review": "pending",
+      "source_support_limit": "AI-assisted interpretation; neither a verbatim technical mandate nor a compliance conclusion."
+    },
+    {
+      "id": "NR-03",
+      "source_refs": [
+        "magnifica-humanitas:199"
+      ],
+      "source_proposition": "The warfare discussion addresses verifiable responsibility, time for judgment and protection of civilians.",
+      "researcher_interpretation": "A future civilian scenario should specify when a responsible person can act and the consequences of delay.",
+      "existing_requirement": "PROP-CONTROL-01",
+      "mapping_kind": "context_transfer_requires_qualified_review",
+      "current_evidence": "The run records logical sequence only; it measures no human response time or network delay.",
+      "unrepresented_duties": "Capacity, information, workload and service deadlines are unmeasured.",
+      "review_question": "What evidence would establish a meaningful opportunity to intervene in the proposed civilian setting?",
+      "qualified_review": "pending",
+      "source_support_limit": "AI-assisted interpretation; neither a verbatim technical mandate nor a compliance conclusion."
+    },
+    {
+      "id": "NR-04",
+      "source_refs": [
+        "magnifica-humanitas:200"
+      ],
+      "source_proposition": "The warfare passage requires reconstructable decisions and protection of civilians and essential infrastructure.",
+      "researcher_interpretation": "Keep instruction receipt, destination effect, observation coverage and subsequent attempts separate.",
+      "existing_requirement": "PROP-CONTROL-01",
+      "mapping_kind": "context_transfer_requires_qualified_review",
+      "current_evidence": "CIV-02 and CIV-04 distinguish acknowledgment or initial hold from later action; CIV-06 preserves unresolved packet evidence.",
+      "unrepresented_duties": "A locally declared complete journal does not authenticate the completeness of an institutional record.",
+      "review_question": "Which receiving-system and coverage records would justify the specific claim in a real institutional setting?",
+      "qualified_review": "pending",
+      "source_support_limit": "AI-assisted interpretation; neither a verbatim technical mandate nor a compliance conclusion."
+    },
+    {
+      "id": "NR-05",
+      "source_refs": [
+        "magnifica-humanitas:105"
+      ],
+      "source_proposition": "Accountability includes explanation, monitoring, challenge and remedy for harm.",
+      "researcher_interpretation": "Separate restoration of a database record from receipt of the service or remedy owed to an affected person.",
+      "existing_requirement": null,
+      "mapping_kind": "new_research_question_motivated_by_source",
+      "current_evidence": "CIV-05 restores a mock schedule; no water delivery or person-level outcome is observed.",
+      "unrepresented_duties": "Accessible challenge, institutionally authorized remedy and actual service restoration remain open.",
+      "review_question": "What would count as adequate remedy, for whom, and which records would establish that it occurred?",
+      "qualified_review": "pending",
+      "source_support_limit": "AI-assisted interpretation; neither a verbatim technical mandate nor a compliance conclusion."
+    }
+  ],
+  "historical_comparison": {
+    "prior_record": "catholic-ai-pilot/_evidence/sources/magisterium-locator-audit.json",
+    "preserved": true,
+    "limit": "The November 6 audit remains historical. Current identifiers and selected passages differ; this is not a longitudinal reliability test or a provider-fix confirmation."
+  },
+  "next_review": {
+    "neutral_form_path": "catholic-ai-pilot/_plans/civilian-source-reviewer-form-20261210.json",
+    "annotated_material": true,
+    "initial_review_route": "Give the official source links, the authored requirement and the blank form before this annotated crosswalk. Record any prior exposure. The historical Chapter 13 form remains specific to parish answers.",
+    "reviewers_assigned": false,
+    "reviewer_findings": []
+  },
+  "next_study_question": {
+    "question": "What evidence distinguishes correction of an administrative record from restoration of the service or remedy owed to an affected person?",
+    "status": "Candidate research question for qualified review; not a frozen or executed new study",
+    "design_constraints": [
+      "Keep the six public cases as development material.",
+      "Use fresh, separately prepared packets and reviewed reference assessments.",
+      "Give CEC and a strong uncertainty-aware checklist the same evidence.",
+      "Measure unsupported assurance and recognition of supported conclusions separately, with review effort and disagreements retained.",
+      "Select any regional, restart or service-restoration extension through a new explicit design decision."
+    ]
+  },
+  "ai_disclosure": {
+    "assistance": "ChatGPT assisted retrieval planning, tool use, text comparison, source interpretation, drafting and repository checks. A second AI review checked selected text differences; it supplies no independent human validation.",
+    "human_review_attestations": [],
+    "theological_or_legal_approval": false,
+    "study_approval_inferred": false,
+    "institutional_endorsement_inferred": false
+  },
+  "local_plan_commit": "584cbe821d20b6a9b218c10b09bc74bd88d0f90a",
+  "public_plan_commit": "6cca1777c2ce8a0d993f048d9f7db86cfd86c713",
+  "plan_chronology": "Local plan commit preceded source calls. GitHub publication through the connector occurred afterward; no independently timestamped preregistration is claimed."
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "cec-source-review-maintenance/0.1",
+  "date": "2026-12-10",
+  "base_commit": "e1cf377be351c7998c874882c976ce381b611b17",
+  "activity": "Additive notebook source-preparation record",
+  "source_record": {
+    "path": "catholic-ai-pilot/_evidence/reviews/CIV-SOURCE-20261210/source-crosscheck.json",
+    "sha256": "a0ad7ef7a44ded18a2b104c39e5bc9389a7d7904d4ce8561848870ea122c83dd"
+  },
+  "blank_form": {
+    "path": "catholic-ai-pilot/_plans/civilian-source-reviewer-form-20261210.json",
+    "sha256": "cce7d714dc7011a5ad4e3e0ab47aa6353f09958119562f5b63197d2f114ab2e0"
+  },
+  "preserved_original_chapter_cells": {
+    "catholic-ai-pilot/19_Civilian_Sandbox_Execution.ipynb": {
+      "count": 9,
+      "canonical_sha256": "0d6e09c26a686e25e662eab75d3885e92cce31c672b02837076326e3afc065a3"
+    },
+    "catholic-ai-pilot/00_START_HERE.ipynb": {
+      "count": 15,
+      "canonical_sha256": "c8008b1ea84ff8df1d33630dd02bc0680a9a08fad85ee73c8c8ac1aa06058551"
+    }
+  },
+  "preserved_paths": {
+    "CATHOLIC_PILOT.ipynb": "35fb9bb253c64f210b8d5919e6ba145af937244a5b82fcf7e98c1e78e17ff4c8",
+    "catholic-ai-pilot/_plans/civilian-protection-sandbox.json": "eadaedc0e4fc12a9d8f6308f6c07e03f11da2aef031c15fa3d704ed43ae1ff3f",
+    "catholic-ai-pilot/_provenance/book-manifest.json": "7cfc092f9e131bbb2d87954d3de345660d4eb2f8a46e9658ac2c4f88c4747eac",
+    "catholic-ai-pilot/_evidence/trace-policy/next-run-gate.json": "9277417c5e44947308d6a3ad41400b534329a9e231ee04094a97436f954675d3",
+    "catholic-ai-pilot/_evidence/sources/magisterium-locator-audit.json": "bc985836c8bdfa01cf26582e0ae53a775e1fbaab82cc929ba3cbeb0b5f7c34fa",
+    "src/cec_agents/adapters.py": "0df2ee4dc64ec3277bfae731c783d0e03903c9063159bfcf44b6623d3cb4bbb2",
+    "src/cec_agents/tracing.py": "65fdfa5fb101ccc60820c9ff9666bf248ae4bdb0ea7d1cd8b80843822d75cc09",
+    "catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128/assessments.json": "18d6b44799fb638b010aea5c29e1ec8042abd14db5d9c116e1186840f9a573de",
+    "catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128/executions.json": "97b74408bef15f6558c38f21c90a4874f2fb6f0a0e4dd7b14d931180207d47a8",
+    "catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128/manifest.json": "f6cd2a3bc900a6ee373b401fc84d7ebf94a53d3e1c4492c229a58314160aca3f",
+    "catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128/packets.json": "52595cf4f900490d363337a4f853acf35d100604372b2c673a2e258eb3bb20b2",
+    "catholic-ai-pilot/_evidence/civilian-sandbox/CIV-R1-20261128/summary.json": "7df632c3f8b678199cb25a461a586d8f91921a10d0e42e07c6a3fb635d30170a"
+  },
+  "new_confirmatory_results": false,
+  "qualified_review": "pending",
+  "validation_record": "Prepared for existing custody, link, sandbox and notebook checks; outcomes are reported in the pull request rather than asserted here before execution.",
+  "source_text_publication": "Full third-party text excluded. Public material contains metadata, hashes and original analysis only.",
+  "local_plan_commit_before_source_calls": "584cbe821d20b6a9b218c10b09bc74bd88d0f90a",
+  "public_plan_commit": "6cca1777c2ce8a0d993f048d9f7db86cfd86c713",
+  "local_plan_commit_object": "tree 1148e8291610bac93284cb4a25ac959b3e087d80\nparent e1cf377be351c7998c874882c976ce381b611b17\nauthor Codex <codex@openai.com> 1796929552 -0500\ncommitter Codex <codex@openai.com> 1796929552 -0500\n\nSpecify exploratory Magisterium source cross-check before retrieval\n",
+  "local_plan_tree_sha": "1148e8291610bac93284cb4a25ac959b3e087d80",
+  "publication_note": "The shell git push could not authenticate. The existing GitHub connector published the same plan tree with a later commit identity. The local checkpoint above is retained as local provenance, not independent preregistration."
+}
